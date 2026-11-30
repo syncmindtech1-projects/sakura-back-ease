@@ -34,6 +34,7 @@ import TermsOfService from "./pages/TermsOfService";
 import Disclaimer from "./pages/Disclaimer";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import RouteSeo from "./seo/RouteSeo";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const App = () => (
             <Toaster />
             <Sonner />
             <RouteTransition />
+            <RouteSeo />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/jobs" element={<Jobs />} />
