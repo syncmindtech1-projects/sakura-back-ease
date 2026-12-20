@@ -140,7 +140,7 @@ const VideoAdSection = ({ adIndex = 0 }: VideoAdSectionProps) => {
             )}
 
             <div className="p-8 md:p-10 flex flex-col justify-center">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 bg-white/10 px-3 py-1 rounded-full border border-white/20 w-fit inline-flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/70 bg-white/10 px-3 py-1 rounded-full border border-white/20 w-fit inline-flex items-center gap-1.5">
                 <Megaphone size={11} /> {filled ? "Sponsored" : "Ad slot"} · {ad.sponsor}
               </span>
               <h3 className="text-2xl md:text-3xl font-bold font-display text-white mt-4 leading-tight">

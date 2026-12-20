@@ -80,7 +80,7 @@ const SavedJobs = () => {
                           {job.urgent && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-warm text-highlight-foreground">Urgent</span>}
                           {job.featured && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
                         </div>
-                        <h3 className="text-base font-semibold text-foreground hover:text-primary transition-colors">{job.title}</h3>
+                        <h2 className="text-base font-semibold text-foreground hover:text-primary transition-colors">{job.title}</h2>
                         <p className="text-sm text-muted-foreground">{job.company}</p>
                         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mt-2">
                           <span className="flex items-center gap-1"><MapPin size={12} />{job.location}</span>

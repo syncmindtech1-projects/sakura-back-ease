@@ -1,44 +1,60 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { MotionConfig, motion } from "framer-motion";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { lazy, type ReactNode } from "react";
 import RouteTransition from "./components/RouteTransition";
+import ScrollUI from "./components/ScrollUI";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SavedJobsProvider } from "@/contexts/SavedJobsContext";
 import { AuthProvider } from "@/hooks/useAuth";
 import Index from "./pages/Index";
-import Jobs from "./pages/Jobs";
-import JobDetail from "./pages/JobDetail";
-import Categories from "./pages/Categories";
-import Companies from "./pages/Companies";
-import RemoteJobs from "./pages/RemoteJobs";
-import CareerAdvice from "./pages/CareerAdvice";
-import ResumeBuilder from "./pages/ResumeBuilder";
-import JobAlerts from "./pages/JobAlerts";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Reviews from "./pages/Reviews";
-import InterviewPrep from "./pages/InterviewPrep";
-import SkillsAssessment from "./pages/SkillsAssessment";
-import LearningPaths from "./pages/LearningPaths";
-import PostJob from "./pages/PostJob";
-import SavedJobs from "./pages/SavedJobs";
-import Auth from "./pages/Auth";
-import Notifications from "./pages/Notifications";
-import NotFound from "./pages/NotFound";
-import Admin from "./pages/Admin";
-import AdminLogin from "./pages/AdminLogin";
-import AuthCallback from "./pages/AuthCallback";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfService from "./pages/TermsOfService";
-import Disclaimer from "./pages/Disclaimer";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
+const Jobs = lazy(() => import("./pages/Jobs"));
+const JobDetail = lazy(() => import("./pages/JobDetail"));
+const Categories = lazy(() => import("./pages/Categories"));
+const Companies = lazy(() => import("./pages/Companies"));
+const RemoteJobs = lazy(() => import("./pages/RemoteJobs"));
+const CareerAdvice = lazy(() => import("./pages/CareerAdvice"));
+const CareerResources = lazy(() => import("./pages/CareerResources"));
+const ResumeBuilder = lazy(() => import("./pages/ResumeBuilder"));
+const JobAlerts = lazy(() => import("./pages/JobAlerts"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Reviews = lazy(() => import("./pages/Reviews"));
+const InterviewPrep = lazy(() => import("./pages/InterviewPrep"));
+const SkillsAssessment = lazy(() => import("./pages/SkillsAssessment"));
+const LearningPaths = lazy(() => import("./pages/LearningPaths"));
+const PostJob = lazy(() => import("./pages/PostJob"));
+const SavedJobs = lazy(() => import("./pages/SavedJobs"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Notifications = lazy(() => import("./pages/Notifications"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Admin = lazy(() => import("./pages/Admin"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const Disclaimer = lazy(() => import("./pages/Disclaimer"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+import RouteSeo from "./seo/RouteSeo";
 
 const queryClient = new QueryClient();
 
+/** Fades each new page in. Opacity only, so fixed elements (menu, chat button) never shift. */
+const PageFade = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  return (
+    <motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.28, ease: "easeOut" }}>
+      {children}
+    </motion.div>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <MotionConfig reducedMotion="user">
     <TooltipProvider>
       <BrowserRouter>
         <AuthProvider>
@@ -46,6 +62,9 @@ const App = () => (
             <Toaster />
             <Sonner />
             <RouteTransition />
+            <ScrollUI />
+            <RouteSeo />
+            <PageFade>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/jobs" element={<Jobs />} />
@@ -54,6 +73,7 @@ const App = () => (
               <Route path="/categories/:category" element={<Categories />} />
               <Route path="/companies" element={<Companies />} />
               <Route path="/remote-jobs" element={<RemoteJobs />} />
+              <Route path="/career-resources" element={<CareerResources />} />
               <Route path="/career-advice" element={<CareerAdvice />} />
               <Route path="/resume-builder" element={<ResumeBuilder />} />
               <Route path="/job-alerts" element={<JobAlerts />} />
@@ -77,10 +97,12 @@ const App = () => (
               <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </PageFade>
           </SavedJobsProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
+    </MotionConfig>
   </QueryClientProvider>
 );
 

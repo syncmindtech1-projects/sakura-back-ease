@@ -1,4 +1,6 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
 import { Target, CheckCircle, MessageSquare, Lightbulb, BookOpen, Users, ChevronDown, ChevronUp } from "lucide-react";
@@ -26,14 +28,10 @@ const InterviewPrep = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            Interview Prep
-          </motion.h1>
-          <p className="text-lg text-muted-foreground">Ace your next interview with these expert tips and resources</p>
-        </div>
-      </section>
+      <PageHero
+        title={<>Interview <Highlight>Prep</Highlight></>}
+        subtitle={<>Ace your next interview with these expert tips and <Highlight>resources</Highlight></>}
+      />
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -42,7 +40,7 @@ const InterviewPrep = () => {
             {tips.map((tip, i) => (
               <motion.div key={tip.title} className="bg-card rounded-2xl border border-border p-6 hover:shadow-elevated transition-all" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4"><tip.icon size={24} className="text-primary" /></div>
-                <h3 className="text-base font-semibold font-display text-foreground mb-2">{tip.title}</h3>
+                <h2 className="text-base font-semibold font-display text-foreground mb-2">{tip.title}</h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">{tip.desc}</p>
               </motion.div>
             ))}

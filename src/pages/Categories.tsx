@@ -1,4 +1,6 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
 import { ArrowRight, Search, Briefcase, MapPin, Clock } from "lucide-react";
@@ -21,15 +23,11 @@ const Categories = () => {
 
     return (
       <PageLayout>
-        <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-          <div className="container mx-auto px-4 md:px-8">
-            <Link to="/categories" className="text-sm text-primary hover:underline mb-4 inline-block">← All Categories</Link>
-            <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              {catData?.name || category} Jobs
-            </motion.h1>
-            <p className="text-muted-foreground">{catData?.count.toLocaleString() || 0} positions available</p>
-          </div>
-        </section>
+        <PageHero
+          eyebrow={<Link to="/categories" className="hover:underline">← All Categories</Link>}
+          title={<>{catData?.name || category} Jobs</>}
+          subtitle={<>{catData?.count.toLocaleString() || 0} positions available</>}
+        />
 
         <section className="py-8 md:py-12">
           <div className="container mx-auto px-4 md:px-8">
@@ -46,7 +44,7 @@ const Categories = () => {
                       <div className="flex items-start gap-4">
                         <CompanyLogo name={job.company} size="sm" />
                         <div className="flex-1">
-                          <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{job.title}</h3>
+                          <h2 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{job.title}</h2>
                           <p className="text-sm text-muted-foreground">{job.company}</p>
                           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mt-2">
                             <span className="flex items-center gap-1"><MapPin size={12} />{job.location}</span>
@@ -55,7 +53,7 @@ const Categories = () => {
                           </div>
                           <div className="flex flex-wrap gap-1.5 mt-2">
                             {job.tags.slice(0, 3).map((tag) => (
-                              <span key={tag} className="text-[11px] px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">{tag}</span>
+                              <span key={tag} className="text-xs px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">{tag}</span>
                             ))}
                           </div>
                         </div>
@@ -71,7 +69,7 @@ const Categories = () => {
             ) : (
               <div className="text-center py-16">
                 {(() => { const Icon = getCategoryIcon(catData?.name || category); return <Icon size={44} className="mx-auto mb-4 text-primary" />; })()}
-                <h3 className="text-lg font-semibold text-foreground mb-2">Jobs coming soon</h3>
+                <h2 className="text-lg font-semibold text-foreground mb-2">Jobs coming soon</h2>
                 <p className="text-sm text-muted-foreground">We're actively curating {catData?.name || category} jobs. Check back shortly!</p>
                 <Link to="/jobs" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">Browse all jobs →</Link>
               </div>
@@ -91,13 +89,11 @@ const Categories = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            Job Categories
-          </motion.h1>
-          <p className="text-muted-foreground mb-6">Explore jobs across 12+ industries</p>
-          <div className="max-w-md">
+      <PageHero
+        title={<>Job <Highlight>Categories</Highlight></>}
+        subtitle={<>Explore jobs across 12+ industries</>}
+      >
+        <div className="max-w-md">
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-card border border-border">
               <Search size={18} className="text-muted-foreground" />
               <input
@@ -109,8 +105,7 @@ const Categories = () => {
               />
             </div>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -122,11 +117,11 @@ const Categories = () => {
                     {(() => { const Icon = getCategoryIcon(cat.name); return <Icon size={30} className="text-primary" />; })()}
                     <span className="text-xs font-bold px-2 py-1 rounded-full bg-primary/10 text-primary">{cat.count.toLocaleString()} jobs</span>
                   </div>
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{cat.name}</h3>
+                  <h2 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{cat.name}</h2>
                   <p className="text-sm text-muted-foreground mt-1 flex-1">{(cat as any).description}</p>
                   <div className="flex flex-wrap gap-1.5 mt-3">
                     {((cat as any).roles || []).slice(0, 4).map((r: string) => (
-                      <span key={r} className="text-[11px] px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">{r}</span>
+                      <span key={r} className="text-xs px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">{r}</span>
                     ))}
                   </div>
                   <span className="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-primary">

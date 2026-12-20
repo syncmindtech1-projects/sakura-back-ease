@@ -166,7 +166,7 @@ const BlogPost = () => {
           </nav>
 
           <div className="max-w-3xl">
-            <span className="inline-block blog-sans text-[11px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-primary/30 text-primary">
+            <span className="inline-block blog-sans text-xs font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-primary/30 text-primary">
               {post.category}
             </span>
             <h1 className="blog-serif text-3xl md:text-[3.2rem] leading-[1.06] font-semibold text-foreground mt-5">
@@ -313,7 +313,7 @@ const BlogPost = () => {
                     className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </Link>
-                <span className="blog-sans block text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mt-4">
+                <span className="blog-sans block text-xs font-semibold uppercase tracking-[0.14em] text-primary mt-4">
                   {r.category}
                 </span>
                 <h3 className="blog-serif text-lg font-semibold text-foreground mt-2 leading-snug">

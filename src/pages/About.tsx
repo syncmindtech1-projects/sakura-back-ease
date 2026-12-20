@@ -1,14 +1,9 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
-import { Users, Globe, Shield, Zap, Target, Heart, Award, TrendingUp } from "lucide-react";
-
-const team = [
-  { name: "Alexandra Rivera", role: "CEO & Co-founder", avatar: "AR", desc: "Former VP of Product at Indeed with 15 years in HR tech." },
-  { name: "Daniel Okoye", role: "CTO", avatar: "DO", desc: "Ex-Google engineer who built large-scale search systems." },
-  { name: "Mei-Lin Wu", role: "Head of Design", avatar: "MW", desc: "Design leader who shaped user experiences at Airbnb and Figma." },
-  { name: "Carlos Mendez", role: "VP of Operations", avatar: "CM", desc: "Operations expert with background in logistics and workforce management." },
-];
+import { Globe, Shield, Zap, Heart } from "lucide-react";
 
 const milestones = [
   { year: "2025", event: "JobSphere launched as a free job board for East Africa" },
@@ -17,18 +12,10 @@ const milestones = [
 
 const About = () => (
   <PageLayout>
-    <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-12 md:py-20">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="max-w-3xl">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            About JobSphere
-          </motion.h1>
-          <motion.p className="text-lg text-muted-foreground leading-relaxed" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            We believe everyone deserves access to quality job opportunities — whether you're coding software or wiring buildings. JobSphere is the all-in-one platform that gathers current openings from public job listings across every industry.
-          </motion.p>
-        </div>
-      </div>
-    </section>
+    <PageHero
+        title={<>About <Highlight>JobSphere</Highlight></>}
+        subtitle={<>We believe everyone deserves access to quality job opportunities — whether you're coding software or wiring buildings. JobSphere is the all-in-one platform that gathers current openings from public job listings across every industry.</>}
+      />
 
     {/* Values */}
     <section className="py-12 md:py-16">
@@ -45,25 +32,6 @@ const About = () => (
               <item.icon size={28} className="text-primary mb-3" />
               <h3 className="text-lg font-semibold font-display text-foreground mb-1">{item.title}</h3>
               <p className="text-sm text-muted-foreground">{item.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* Team */}
-    <section className="py-12 md:py-16 bg-card">
-      <div className="container mx-auto px-4 md:px-8">
-        <h2 className="text-2xl md:text-3xl font-bold font-display text-foreground mb-8">Leadership Team</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {team.map((person, i) => (
-            <motion.div key={person.name} className="bg-background rounded-2xl border border-border p-6 text-center" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08 }}>
-              <div className="w-16 h-16 rounded-full gradient-primary flex items-center justify-center text-primary-foreground text-lg font-bold mx-auto mb-4">
-                {person.avatar}
-              </div>
-              <h3 className="text-base font-semibold text-foreground">{person.name}</h3>
-              <p className="text-xs text-primary font-semibold mt-0.5">{person.role}</p>
-              <p className="text-sm text-muted-foreground mt-2">{person.desc}</p>
             </motion.div>
           ))}
         </div>

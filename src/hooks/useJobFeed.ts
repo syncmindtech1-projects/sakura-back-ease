@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { decodeEntities } from "@/lib/decodeEntities";
 
 /**
  * Server-side paginated job feed backed by the `jobs` table.
@@ -23,6 +24,8 @@ export interface FeedJob {
   remote: boolean;
   logoUrl: string | null;
 }
+
+export const DEFAULT_COUNTRIES = ["Uganda", "Kenya", "Tanzania", "Rwanda", "South Sudan", "Ethiopia", "Ghana"];
 
 export const stripHtml = (html?: string | null) =>
   (html || "")
@@ -91,9 +94,11 @@ export const useJobCountries = () => {
         );
         if (!data || data.length < 1000) break;
       }
-      const list = [...set.entries()]
+      const extra = [...set.entries()]
         .sort((a, b) => b[1] - a[1])
-        .map(([c]) => c);
+        .map(([c]) => c)
+        .filter((c) => !DEFAULT_COUNTRIES.includes(c));
+      const list = [...DEFAULT_COUNTRIES, ...extra];
       countryCache = list;
       setCountries(list);
     })();
@@ -141,11 +146,11 @@ export const useJobFeed = (opts: {
       setJobs(
         (data ?? []).map((r: any) => ({
           id: r.id,
-          title: r.title,
-          employer: clean(r.employer) || `Employer via ${r.source}`,
-          location: clean(r.location) || r.country || "",
+          title: decodeEntities(r.title),
+          employer: decodeEntities(clean(r.employer)) || `Employer via ${r.source}`,
+          location: decodeEntities(clean(r.location)) || r.country || "",
           country: r.country || "",
-          description: stripHtml(r.description),
+          description: decodeEntities(stripHtml(r.description)),
           urlLink: r.url_link,
           timeAgo: timeAgo(r.posted_at ?? r.first_seen_at),
           jobType: typeLabel(r.type),

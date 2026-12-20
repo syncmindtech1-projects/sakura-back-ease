@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Job } from "@/lib/jobData";
+import { decodeEntities } from "@/lib/decodeEntities";
 import {
   setLiveJobsCache,
   inferCategory,
@@ -94,9 +95,9 @@ const fetchJobs = async (): Promise<Job[]> => {
   const all: Job[] = (data ?? [])
     .filter((s: any) => !!s.url_link)
     .map((s: any) => {
-      const title = s.title as string;
+      const title = decodeEntities(s.title as string);
       const country = clean(s.country) || "East Africa";
-      const location = clean(s.location) || country;
+      const location = decodeEntities(clean(s.location)) || country;
       const category = resolveCategory(
         clean(s.industry_sector),
         title,
@@ -108,7 +109,7 @@ const fetchJobs = async (): Promise<Job[]> => {
       return {
         id: `sc-${s.id}`,
         title,
-        company: clean(s.employer) || `Employer via ${s.source}`,
+        company: decodeEntities(clean(s.employer)) || `Employer via ${s.source}`,
         location,
         type: normaliseType(s.type),
         category,

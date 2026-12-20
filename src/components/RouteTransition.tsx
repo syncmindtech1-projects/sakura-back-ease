@@ -1,29 +1,30 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-/** On every page change: scroll to top and show a brief loading bar + fade, like a real page reload. */
+/**
+ * On every page change: scroll to top and show a thin progress bar along the top edge.
+ * It never covers or blurs the page, so content stays readable and clickable.
+ */
 const RouteTransition = () => {
   const { pathname } = useLocation();
   const first = useRef(true);
-  const [loading, setLoading] = useState(false);
+  const [runKey, setRunKey] = useState(0);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     if (first.current) { first.current = false; return; }
-    setLoading(true);
-    const t = setTimeout(() => setLoading(false), 550);
+    setRunKey((k) => k + 1);
+    setActive(true);
+    const t = setTimeout(() => setActive(false), 450);
     return () => clearTimeout(t);
   }, [pathname]);
 
-  if (!loading) return null;
+  if (!active) return null;
   return (
-    <div className="fixed inset-0 z-[9999] pointer-events-none" aria-hidden>
-      <div className="absolute inset-0 bg-background/70 backdrop-blur-sm animate-fade-in" />
-      <div className="absolute top-0 left-0 h-1 bg-primary" style={{ animation: "route-bar 550ms ease-out forwards" }} />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="h-10 w-10 rounded-full border-4 border-primary/20 border-t-primary animate-spin" />
-      </div>
-      <style>{`@keyframes route-bar{from{width:0}to{width:100%}}`}</style>
+    <div className="fixed inset-x-0 top-0 z-[9999] h-0.5 pointer-events-none" aria-hidden>
+      <div key={runKey} className="h-full bg-primary origin-left" style={{ animation: "route-bar 450ms ease-out forwards" }} />
+      <style>{`@keyframes route-bar{from{transform:scaleX(0);opacity:1}80%{opacity:1}to{transform:scaleX(1);opacity:0}}`}</style>
     </div>
   );
 };

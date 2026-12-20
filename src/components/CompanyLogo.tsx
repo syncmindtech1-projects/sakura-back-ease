@@ -7,7 +7,7 @@ interface CompanyLogoProps {
 }
 
 const sizes = {
-  sm: "w-9 h-9 text-[11px] rounded-lg",
+  sm: "w-9 h-9 text-xs rounded-lg",
   md: "w-12 h-12 text-sm rounded-xl",
   lg: "w-16 h-16 text-lg rounded-2xl",
 };

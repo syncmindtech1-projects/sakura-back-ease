@@ -1,0 +1,16 @@
+# Hostinger (Apache) rules: live job sitemap + SPA fallback
+RewriteEngine On
+
+# Live job sitemap
+RewriteRule ^sitemap-jobs\.xml$ sitemap-jobs.php [L]
+
+# Never expose the config file
+RewriteRule ^sitemap-config\.php$ - [F,L]
+
+# Serve real files/folders (assets, ads.txt, sitemap*.xml, prerendered pages) as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Everything else is the React app
+RewriteRule ^ /index.html [L]

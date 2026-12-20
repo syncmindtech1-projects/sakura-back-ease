@@ -119,7 +119,7 @@ const DescriptionEditor = ({ value, onChange, rows = 12, label = "Description" }
           />
         )}
       </div>
-      <p className="text-[11px] text-muted-foreground mt-1">
+      <p className="text-xs text-muted-foreground mt-1">
         Use the buttons for headings, bold, bullets, numbered lists and spacing — the job page renders it exactly as previewed.
       </p>
     </div>

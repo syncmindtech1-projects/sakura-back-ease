@@ -1,4 +1,6 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
 import { topCompanies } from "@/lib/jobData";
@@ -22,20 +24,17 @@ const Companies = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            Top Companies
-          </motion.h1>
-          <p className="text-muted-foreground mb-6">Discover verified employers hiring now</p>
-          <div className="max-w-md">
+      <PageHero
+        title={<>Top <Highlight>Companies</Highlight></>}
+        subtitle={<>Discover verified employers hiring <Highlight>now</Highlight></>}
+      >
+        <div className="max-w-md">
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-card border border-border">
               <Search size={18} className="text-muted-foreground" />
-              <input type="text" placeholder="Search companies..." value={search} onChange={(e) => setSearch(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
+              <input aria-label="Search companies..." type="text" placeholder="Search companies..." value={search} onChange={(e) => setSearch(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
             </div>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -45,7 +44,7 @@ const Companies = () => {
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center text-3xl">{c.logo}</div>
                   <div>
-                    <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">{c.name}</h3>
+                    <h2 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">{c.name}</h2>
                     <p className="text-sm text-muted-foreground">{c.industry}</p>
                   </div>
                 </div>

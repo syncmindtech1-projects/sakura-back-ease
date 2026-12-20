@@ -14,11 +14,12 @@ interface PremiumBannerProps {
 const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBannerProps) => {
   return (
     <div
+      role="region"
+      aria-label="Site announcement"
       className="relative w-full text-white overflow-hidden"
       style={{
-        minHeight: 96,
-        paddingTop: 14,
-        paddingBottom: 14,
+        paddingTop: 6,
+        paddingBottom: 6,
         background:
           "linear-gradient(90deg, #062C1D 0%, #0A3B29 50%, #062C1D 100%)",
         borderBottom: "1px solid rgba(255,255,255,0.08)",
@@ -46,60 +47,22 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
       />
 
       <div
-        className="relative flex items-center gap-3 md:gap-6 mx-auto min-h-[68px] w-full"
+        className="relative flex items-center gap-3 md:gap-6 mx-auto min-h-[44px] w-full"
         style={{
           maxWidth: 1440,
           paddingLeft: "clamp(12px, 3vw, 32px)",
           paddingRight: "clamp(12px, 3vw, 32px)",
         }}
       >
-        {/* LEFT: FREE pill */}
-        <div className="hidden md:flex items-center">
-          <span
-            className="inline-flex items-center gap-2.5 rounded-full"
-            style={{
-              background: "rgba(76,175,80,0.14)",
-              border: "1px solid rgba(127,255,150,0.18)",
-              padding: "12px 20px",
-            }}
-          >
-            <span
-              className="inline-block"
-              style={{
-                width: 8, height: 8,
-                background: "#8CE99A",
-                transform: "rotate(45deg)",
-                borderRadius: 1,
-              }}
-            />
-            <span style={{ fontSize: 16, fontWeight: 700, color: "#fff" }}>100% FREE</span>
-          </span>
-        </div>
-
-        <Divider className="hidden lg:block" />
-
-        {/* SECOND: heading/subtitle */}
-        <div className="hidden lg:block leading-none">
-          <div style={{ fontSize: 20, fontWeight: 700, color: "#fff", letterSpacing: "-0.01em" }}>
-            Find real jobs. Build your future.
-          </div>
-          <div style={{ marginTop: 4, fontSize: 14, fontWeight: 600, color: "rgba(255,255,255,0.85)" }}>
-            <span style={{ color: "#79E38D" }}>{newJobsCount} new</span> verified jobs posted today
-          </div>
-        </div>
-
-        <Divider className="hidden xl:block" />
-
-        {/* CENTER: motto */}
+        {/* LEFT: motto */}
         <div
-          className="flex-1 hidden xl:flex justify-center px-4"
+          className="hidden lg:flex shrink-0"
         >
           <p
-            className="text-center m-0"
+            className="text-left m-0"
             style={{
-              maxWidth: 620,
               fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: 22,
+              fontSize: 16,
               fontWeight: 700,
               lineHeight: 1.25,
               letterSpacing: "-0.02em",
@@ -110,13 +73,40 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
           </p>
         </div>
 
+        <Divider className="hidden lg:block" />
+
+        {/* FREE pill */}
+        <div className="hidden md:flex items-center">
+          <span
+            className="inline-flex items-center gap-2 rounded-full"
+            style={{
+              background: "rgba(76,175,80,0.14)",
+              border: "1px solid rgba(127,255,150,0.18)",
+              padding: "5px 14px",
+            }}
+          >
+            <span
+              className="inline-block"
+              style={{
+                width: 6, height: 6,
+                background: "#8CE99A",
+                transform: "rotate(45deg)",
+                borderRadius: 1,
+              }}
+            />
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", letterSpacing: "0.02em" }}>100% FREE</span>
+          </span>
+        </div>
+
+        <div className="hidden lg:block flex-1" />
+
         {/* Mobile shrunken center */}
-        <div className="flex-1 min-w-0 xl:hidden text-left sm:text-center">
+        <div className="flex-1 min-w-0 lg:hidden text-left sm:text-center">
           <p
             className="m-0 truncate"
             style={{
               fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: 15,
+              fontSize: 13,
               fontWeight: 700,
               color: "#fff",
               letterSpacing: "-0.01em",
@@ -126,12 +116,12 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
           </p>
         </div>
 
-        <Divider className="hidden 2xl:block" />
+        <Divider className="hidden xl:block" />
 
         {/* RIGHT features */}
-        <div className="hidden 2xl:flex items-center" style={{ gap: 28 }}>
-          <Feature icon={<BadgeCheck size={18} />} heading="Verified Employers" subtitle="Trusted companies only" />
-          <Feature icon={<Globe2 size={18} />} heading="Jobs Across Africa" subtitle="All roles. All levels." />
+        <div className="hidden xl:flex items-center" style={{ gap: 20 }}>
+          <Feature icon={<BadgeCheck size={15} />} heading="Verified Employers" subtitle="Trusted companies only" />
+          <Feature icon={<Globe2 size={15} />} heading="Jobs Across Africa" subtitle="All roles. All levels." />
         </div>
 
         <Divider className="hidden md:block" />
@@ -141,14 +131,14 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
           {user ? (
             <>
               <span
-                className="max-w-[90px] sm:max-w-[160px] truncate text-[13px] md:text-base"
+                className="max-w-[90px] sm:max-w-[160px] truncate text-[12px] md:text-sm"
                 style={{ fontWeight: 600, color: "#fff" }}
               >
                 Hi, {displayName}
               </span>
               <button
                 onClick={onLogout}
-                className="inline-flex items-center gap-2 group shrink-0 h-9 md:h-[42px] px-3 md:px-[22px] text-[13px] md:text-[15px]"
+                className="inline-flex items-center gap-2 group shrink-0 h-8 md:h-9 px-3 md:px-5 text-[12px] md:text-[13px]"
                 style={{
                   borderRadius: 999,
                   background: "rgba(255,255,255,0.03)",
@@ -171,12 +161,9 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
             </>
           ) : (
             <>
-              <a href="/auth" className="text-[13px] md:text-[15px] shrink-0" style={{ fontWeight: 600, color: "#fff" }}>
-                Login
-              </a>
                <a
                 href="/auth?mode=register"
-                className="inline-flex items-center shrink-0 whitespace-nowrap h-9 md:h-[42px] px-3 md:px-[22px] text-[13px] md:text-[15px]"
+                className="inline-flex items-center shrink-0 whitespace-nowrap h-8 md:h-9 px-3 md:px-5 text-[12px] md:text-[13px]"
                 style={{
                   borderRadius: 999,
                   background: "rgba(255,255,255,0.03)",
@@ -202,7 +189,7 @@ const Divider = ({ className = "" }: { className?: string }) => (
     aria-hidden
     style={{
       width: 1,
-      height: 42,
+      height: 28,
       background: "rgba(255,255,255,0.12)",
       display: "inline-block",
     }}
@@ -210,11 +197,11 @@ const Divider = ({ className = "" }: { className?: string }) => (
 );
 
 const Feature = ({ icon, heading, subtitle }: { icon: React.ReactNode; heading: string; subtitle: string }) => (
-  <div className="flex items-center gap-3">
+  <div className="flex items-center gap-2.5">
     <span
       className="inline-flex items-center justify-center rounded-full"
       style={{
-        width: 40, height: 40,
+        width: 30, height: 30,
         border: "1px solid rgba(127,255,150,0.35)",
         background: "rgba(127,255,150,0.06)",
         color: "#8CE99A",
@@ -223,8 +210,8 @@ const Feature = ({ icon, heading, subtitle }: { icon: React.ReactNode; heading: 
       {icon}
     </span>
     <div className="leading-tight">
-      <div style={{ fontSize: 15, fontWeight: 600, color: "#fff" }}>{heading}</div>
-      <div style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>{subtitle}</div>
+      <div style={{ fontSize: 12.5, fontWeight: 600, color: "#fff" }}>{heading}</div>
+      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.75)" }}>{subtitle}</div>
     </div>
   </div>
 );
