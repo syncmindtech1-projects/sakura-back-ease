@@ -1,4 +1,6 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
 import { Star, ThumbsUp, ThumbsDown, Search, Building2 } from "lucide-react";
@@ -21,20 +23,17 @@ const Reviews = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(210,40%,96%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            Company Reviews
-          </motion.h1>
-          <p className="text-muted-foreground mb-6">Real insights from real employees — know before you apply</p>
-          <div className="max-w-md">
+      <PageHero
+        title={<>Company <Highlight>Reviews</Highlight></>}
+        subtitle={<>Real insights from real employees — know before you apply</>}
+      >
+        <div className="max-w-md">
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-card border border-border">
               <Search size={18} className="text-muted-foreground" />
-              <input type="text" placeholder="Search companies or roles..." value={search} onChange={(e) => setSearch(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
+              <input aria-label="Search companies or roles..." type="text" placeholder="Search companies or roles..." value={search} onChange={(e) => setSearch(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
             </div>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -47,7 +46,7 @@ const Reviews = () => {
                       <Building2 size={20} className="text-muted-foreground" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-foreground">{r.company}</h3>
+                      <h2 className="text-lg font-semibold text-foreground">{r.company}</h2>
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-muted-foreground">Reviewed by {r.author}</span>
                         <span className="text-xs text-muted-foreground">· {r.date}</span>
@@ -62,7 +61,7 @@ const Reviews = () => {
                     </div>
                     <span className="text-sm font-bold text-foreground">{r.rating}</span>
                     {r.recommend && (
-                      <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Recommended</span>
+                      <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Recommended</span>
                     )}
                   </div>
                 </div>

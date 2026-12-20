@@ -68,14 +68,14 @@ const SiteChatbot = () => {
 
       {/* Panel */}
       {open && (
-        <div className="fixed bottom-24 right-5 z-50 w-[min(380px,calc(100vw-2.5rem))] h-[min(560px,calc(100vh-8rem))] bg-card border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4">
+        <div role="dialog" aria-label="JobSphere assistant" className="fixed bottom-24 right-5 z-50 w-[min(380px,calc(100vw-2.5rem))] h-[min(560px,calc(100vh-8rem))] bg-card border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4">
           <header className="flex items-center gap-3 px-4 py-3 border-b border-border bg-secondary/40">
             <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary">
               <Sparkles size={16} />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-sm font-semibold text-foreground">JobSphere Assistant</h3>
-              <p className="text-[11px] text-muted-foreground">Ask anything · powered by AI</p>
+              <p className="text-xs text-muted-foreground">Ask anything · powered by AI</p>
             </div>
           </header>
 

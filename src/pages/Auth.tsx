@@ -37,7 +37,7 @@ const Auth = () => {
 
   return (
     <PageLayout>
-      <section className="py-12 md:py-20 min-h-[calc(100vh-200px)] flex items-center">
+      <section className="bg-tint py-12 md:py-20 min-h-[calc(100vh-200px)] flex items-center">
         <div className="container mx-auto px-4 md:px-8 max-w-md">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-card rounded-3xl border border-border p-8 shadow-elevated">
             <div className="text-center mb-6">
@@ -53,7 +53,7 @@ const Auth = () => {
                   <label className="text-xs font-semibold text-foreground mb-1 block">Full name</label>
                   <div className="relative">
                     <UserIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Jane Doe" className="w-full pl-9 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                    <input aria-label="Jane Doe" type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Jane Doe" className="w-full pl-9 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
                   </div>
                 </div>
               )}
@@ -61,14 +61,14 @@ const Auth = () => {
                 <label className="text-xs font-semibold text-foreground mb-1 block">Email</label>
                 <div className="relative">
                   <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="w-full pl-9 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <input aria-label="you@example.com" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="w-full pl-9 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-semibold text-foreground mb-1 block">Password</label>
                 <div className="relative">
                   <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                  <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" className="w-full pl-9 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <input aria-label="At least 6 characters" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" className="w-full pl-9 pr-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary" />
                 </div>
               </div>
 

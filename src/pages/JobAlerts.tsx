@@ -1,7 +1,9 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
-import { Bell, CheckCircle, Mail, Briefcase, MapPin, Zap } from "lucide-react";
+import { CheckCircle, Mail, Briefcase, MapPin } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -49,14 +51,10 @@ const JobAlerts = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.div className="max-w-2xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-4">Job Alerts</h1>
-            <p className="text-lg text-muted-foreground">Never miss an opportunity — get personalized job alerts delivered to your inbox.</p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        title={<>Job <Highlight>Alerts</Highlight></>}
+        subtitle={<>Never miss an opportunity — get personalized job alerts delivered to your inbox.</>}
+      />
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -69,21 +67,21 @@ const JobAlerts = () => {
                   <label className="text-sm font-medium text-foreground mb-1.5 block">Email Address</label>
                   <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary border border-border">
                     <Mail size={16} className="text-muted-foreground" />
-                    <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
+                    <input aria-label="you@example.com" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
                   </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground mb-1.5 block">Job Title or Keywords</label>
                   <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary border border-border">
                     <Briefcase size={16} className="text-muted-foreground" />
-                    <input type="text" placeholder="e.g. Software Engineer, Plumber" value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
+                    <input aria-label="e.g. Software Engineer, Plumber" type="text" placeholder="e.g. Software Engineer, Plumber" value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
                   </div>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-foreground mb-1.5 block">Location</label>
                   <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary border border-border">
                     <MapPin size={16} className="text-muted-foreground" />
-                    <input type="text" placeholder="City, state, or remote" value={location} onChange={(e) => setLocation(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
+                    <input aria-label="City, state, or remote" type="text" placeholder="City, state, or remote" value={location} onChange={(e) => setLocation(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
                   </div>
                 </div>
                 <div>

@@ -14,9 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Fraunces", "Times New Roman", "Georgia", "serif"],
-        serif: ["Fraunces", "Times New Roman", "Georgia", "serif"],
+        // Body text: Montserrat. Headings (font-display / font-serif / h1–h6): Inter.
+        sans: ["Montserrat", "system-ui", "sans-serif"],
+        display: ["Inter", "system-ui", "sans-serif"],
+        serif: ["Inter", "system-ui", "sans-serif"],
       },
       fontSize: {
         "display": ["3rem", { lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500" }],
@@ -55,6 +56,11 @@ export default {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
         },
+        tint: {
+          DEFAULT: "hsl(var(--tint))",
+          strong: "hsl(var(--tint-strong))",
+        },
+        cream: "hsl(var(--cream))",
         highlight: {
           DEFAULT: "hsl(var(--highlight))",
           foreground: "hsl(var(--highlight-foreground))",
@@ -78,7 +84,11 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      // Radius scale: 8px controls (lg/xl), 12px cards (2xl), 16px large panels (3xl).
       borderRadius: {
+        xl: "var(--radius)",
+        "2xl": "0.75rem",
+        "3xl": "1rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
@@ -104,6 +114,16 @@ export default {
           "0%": { opacity: "0", transform: "translateY(10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        drift: {
+          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
+          "33%": { transform: "translate(10px, -16px) scale(1.08)" },
+          "66%": { transform: "translate(-8px, 8px) scale(0.94)" },
+        },
+        pop: {
+          "0%": { transform: "scale(1)" },
+          "40%": { transform: "scale(1.35)" },
+          "100%": { transform: "scale(1)" },
+        },
         "pulse-soft": {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.7" },
@@ -120,6 +140,8 @@ export default {
         float: "float 3s ease-in-out infinite",
         "slide-in": "slide-in 0.3s ease-out",
         "pulse-soft": "pulse-soft 2s ease-in-out infinite",
+        pop: "pop 0.35s ease-out",
+        drift: "drift 12s ease-in-out infinite",
         "count-up": "count-up 0.5s ease-out forwards",
       },
     },

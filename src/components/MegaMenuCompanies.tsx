@@ -47,7 +47,7 @@ const MegaMenuCompanies = ({ onClose }: Props) => (
                     <div className="flex items-center gap-1 text-xs text-[hsl(var(--highlight))]">
                       <Star size={10} fill="currentColor" /> {company.rating}
                     </div>
-                    <div className="text-[10px] text-muted-foreground">{company.openings} jobs</div>
+                    <div className="text-xs text-muted-foreground">{company.openings} jobs</div>
                   </div>
                 </Link>
               </motion.div>
@@ -69,7 +69,7 @@ const MegaMenuCompanies = ({ onClose }: Props) => (
                 </div>
                 <div className="p-2.5">
                   <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">{link.label}</div>
-                  <div className="text-[10px] text-muted-foreground">{link.desc}</div>
+                  <div className="text-xs text-muted-foreground">{link.desc}</div>
                 </div>
               </Link>
             </motion.div>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Reveal from "@/components/motion/Reveal";
 
 const footerLinks = {
   "For Job Seekers": [
@@ -26,31 +27,33 @@ const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Reviews", href: "/reviews" },
-    { label: "Learning Paths", href: "/learning-paths" },
+    { label: "Learning Resources", href: "/learning-paths" },
   ],
 };
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-background">
-      <div className="container mx-auto px-4 md:px-8 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+    <footer className="text-background" style={{ background: "linear-gradient(90deg, #062C1D 0%, #0A3B29 50%, #062C1D 100%)" }}>
+      <div>
+      <div className="container mx-auto px-4 md:px-8 py-10">
+        <Reveal>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8">
           <div className="col-span-2 md:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-4">
+            <Link to="/" className="flex items-center gap-2 mb-3">
               <div className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center text-primary-foreground font-bold text-lg font-display">J</div>
               <span className="text-xl font-bold font-display text-background">JobSphere</span>
             </Link>
-            <p className="text-sm text-background/60 leading-relaxed">
+            <p className="text-sm text-background/75 leading-relaxed">
               Uganda's #1 free job platform curating opportunities across East Africa — Uganda, Kenya, Tanzania, Rwanda, South Sudan, Ethiopia & Ghana. 100% free to browse.
             </p>
           </div>
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h4 className="text-sm font-semibold text-background mb-4 font-display">{title}</h4>
-              <ul className="space-y-2.5">
+              <h2 className="text-sm font-semibold text-background mb-3 font-display">{title}</h2>
+              <ul className="space-y-1.5">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <Link to={link.href} className="text-sm text-background/50 hover:text-background transition-colors">
+                    <Link to={link.href} className="inline-block text-sm text-background/75 transition-all duration-200 hover:translate-x-1 hover:text-background">
                       {link.label}
                     </Link>
                   </li>
@@ -59,31 +62,21 @@ const Footer = () => {
             </div>
           ))}
         </div>
+        </Reveal>
 
-        <div className="border-t border-background/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="border-t border-background/10 mt-8 pt-5 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-center md:text-left">
-            <p className="text-sm text-background/40">© {new Date().getFullYear()} JobSphere. All rights reserved.</p>
-            <p className="text-sm text-background/40 mt-1">
-              Designed and developed by{" "}
-              <a
-                href="https://syncmindtech.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-background/70 hover:text-background underline underline-offset-2 transition-colors"
-              >
-                SyncMind Tech
-              </a>
-            </p>
+            <p className="text-sm text-background/70">© {new Date().getFullYear()} JobSphere. All rights reserved.</p>
+            <p className="text-sm text-background/70 mt-1">JobSphere is not responsible for payments asked for by third-party sites.</p>
           </div>
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link to="/about" className="text-sm text-background/40 hover:text-background/70 transition-colors">About</Link>
-            <Link to="/contact" className="text-sm text-background/40 hover:text-background/70 transition-colors">Contact</Link>
-            <Link to="/privacy-policy" className="text-sm text-background/40 hover:text-background/70 transition-colors">Privacy Policy</Link>
-            <Link to="/terms-of-service" className="text-sm text-background/40 hover:text-background/70 transition-colors">Terms of Service</Link>
-            <Link to="/disclaimer" className="text-sm text-background/40 hover:text-background/70 transition-colors">Disclaimer</Link>
+            <Link to="/privacy-policy" className="text-sm text-background/70 hover:text-background/70 transition-colors">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="text-sm text-background/70 hover:text-background/70 transition-colors">Terms of Service</Link>
+            <Link to="/disclaimer" className="text-sm text-background/70 hover:text-background/70 transition-colors">Disclaimer</Link>
           </nav>
         </div>
 
+      </div>
       </div>
     </footer>
   );

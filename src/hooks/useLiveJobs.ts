@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Job } from "@/lib/jobData";
+import type { Tables } from "@/integrations/supabase/types";
+import { decodeEntities } from "@/lib/decodeEntities";
 import { setLiveJobsCache, inferCategory, getJobCategoriesWithCounts } from "@/lib/jobData";
 
 
@@ -52,6 +54,32 @@ const normaliseType = (t?: string | null): Job["type"] => {
   return "Full-time";
 };
 
+/** Maps a `scraped_jobs` row to the shared Job shape (id is prefixed with `sc-`). */
+export const scrapedToJob = (s: Tables<"scraped_jobs">): Job => {
+  const title = decodeEntities(s.title as string);
+  const region = s.region ?? "East Africa";
+  const category = s.category ?? inferCategory(`${title} ${s.description ?? ""}`);
+  const remote = !!s.remote || /remote|work from home/i.test(`${title} ${s.location ?? ""}`);
+  return {
+    id: `sc-${s.id}`,
+    title,
+    company: decodeEntities(s.company) || "Employer",
+    location: decodeEntities(s.location) || region,
+    type: normaliseType(s.job_type),
+    category,
+    salary: s.salary ?? "Not disclosed",
+    posted: relative(s.posted_at ?? s.scraped_at),
+    postedAt: s.posted_at ?? s.scraped_at,
+    remote,
+    description:
+      decodeEntities(s.description) ||
+      `${title} — an open ${category.toLowerCase()} vacancy in ${region}. Click through to the original listing for full requirements, responsibilities and how to apply.`,
+    tags: [category, remote ? "Remote" : null, region].filter(Boolean) as string[],
+    applyUrl: s.apply_url,
+    source: s.source_name,
+  } as Job;
+};
+
 let cache: Job[] | null = null;
 let inflight: Promise<Job[]> | null = null;
 
@@ -74,6 +102,7 @@ const fetchJobs = async (): Promise<Job[]> => {
     category: p.category ?? "General",
     salary: p.salary ?? "Not disclosed",
     posted: relative(p.created_at),
+    postedAt: p.created_at,
     featured: true,
     remote: /remote/i.test(`${p.location ?? ""} ${p.job_type ?? ""}`),
     description: p.description ?? "",
@@ -90,29 +119,7 @@ const fetchJobs = async (): Promise<Job[]> => {
 
   const scrapedJobs: Job[] = (scraped.data ?? [])
     .filter((s: any) => !!s.apply_url)
-    .map((s: any) => {
-      const title = s.title as string;
-      const region = s.region ?? "East Africa";
-      const category = s.category ?? inferCategory(`${title} ${s.description ?? ""}`);
-      const remote = !!s.remote || /remote|work from home/i.test(`${title} ${s.location ?? ""}`);
-      return {
-        id: `sc-${s.id}`,
-        title,
-        company: s.company ?? "Employer",
-        location: s.location ?? region,
-        type: normaliseType(s.job_type),
-        category,
-        salary: s.salary ?? "Not disclosed",
-        posted: relative(s.posted_at ?? s.scraped_at),
-        remote,
-        description:
-          s.description ||
-          `${title} — an open ${category.toLowerCase()} vacancy in ${region}. Click through to the original listing for full requirements, responsibilities and how to apply.`,
-        tags: [category, remote ? "Remote" : null, region].filter(Boolean) as string[],
-        applyUrl: s.apply_url,
-        source: s.source_name,
-      } as Job;
-    });
+    .map(scrapedToJob);
 
   const all = [...postedJobs, ...scrapedJobs];
   cache = all;

@@ -95,20 +95,20 @@ const AdvertiseModal = ({ open, onClose, source = "popup", requireVideoUrl = fal
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
-                  <input placeholder="Your name *" value={form.advertiser_name} onChange={(e) => set("advertiser_name", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
-                  <input placeholder="Email *" type="email" value={form.contact_email} onChange={(e) => set("contact_email", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
-                  <input placeholder="Company" value={form.company} onChange={(e) => set("company", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
-                  <input placeholder="Phone" value={form.phone} onChange={(e) => set("phone", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
-                  <select value={form.ad_type} onChange={(e) => set("ad_type", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary">
+                  <input aria-label="Your name" placeholder="Your name *" value={form.advertiser_name} onChange={(e) => set("advertiser_name", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <input aria-label="Email" placeholder="Email *" type="email" value={form.contact_email} onChange={(e) => set("contact_email", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <input aria-label="Company" placeholder="Company" value={form.company} onChange={(e) => set("company", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <input aria-label="Phone" placeholder="Phone" value={form.phone} onChange={(e) => set("phone", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <select aria-label="Ad type" value={form.ad_type} onChange={(e) => set("ad_type", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary">
                     {["Banner ad", "Video ad", "Sponsored listing", "Newsletter", "Other"].map((t) => <option key={t}>{t}</option>)}
                   </select>
-                  <input placeholder="Budget (e.g. $500)" value={form.budget} onChange={(e) => set("budget", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
-                  <input placeholder={requireVideoUrl ? "Video URL (YouTube/MP4) *" : "Video URL (optional)"} value={form.video_url} onChange={(e) => set("video_url", e.target.value)} className="sm:col-span-2 px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
-                  <input placeholder="Landing URL (your website)" value={form.target_url} onChange={(e) => set("target_url", e.target.value)} className="sm:col-span-2 px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
-                  <textarea placeholder="Tell us about your campaign *" rows={3} value={form.message} onChange={(e) => set("message", e.target.value)} className="sm:col-span-2 px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary resize-none" />
+                  <input aria-label="Budget (e.g. $500)" placeholder="Budget (e.g. $500)" value={form.budget} onChange={(e) => set("budget", e.target.value)} className="px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <input aria-label="Video URL" placeholder={requireVideoUrl ? "Video URL (YouTube/MP4) *" : "Video URL (optional)"} value={form.video_url} onChange={(e) => set("video_url", e.target.value)} className="sm:col-span-2 px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <input aria-label="Landing URL (your website)" placeholder="Landing URL (your website)" value={form.target_url} onChange={(e) => set("target_url", e.target.value)} className="sm:col-span-2 px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+                  <textarea aria-label="Tell us about your campaign" placeholder="Tell us about your campaign *" rows={3} value={form.message} onChange={(e) => set("message", e.target.value)} className="sm:col-span-2 px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary resize-none" />
                 </div>
 
-                <p className="text-[11px] text-muted-foreground mt-3">Your submission goes straight to <strong>syncmindtech1@gmail.com</strong>.</p>
+                <p className="text-xs text-muted-foreground mt-3">Your submission goes straight to <strong>syncmindtech1@gmail.com</strong>.</p>
 
                 <button onClick={submit} disabled={sending} className="mt-4 w-full gradient-primary text-primary-foreground font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2 disabled:opacity-60">
                   {sending ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : "Send request"}

@@ -1,4 +1,6 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Award, Brain, Target, ArrowRight, X, RotateCcw, Trophy } from "lucide-react";
@@ -129,14 +131,10 @@ const SkillsAssessment = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            Skills Assessment
-          </motion.h1>
-          <p className="text-muted-foreground max-w-2xl">Take a free assessment, measure your skill level against industry benchmarks, and unlock personalised job recommendations.</p>
-        </div>
-      </section>
+      <PageHero
+        title={<>Skills <Highlight>Assessment</Highlight></>}
+        subtitle={<>Take a free assessment, measure your skill level against industry benchmarks, and unlock personalised job recommendations.</>}
+      />
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -154,7 +152,7 @@ const SkillsAssessment = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {assessments.map((a, i) => (
               <motion.div key={a.title} className="bg-card rounded-2xl border border-border p-5 hover:shadow-elevated hover:border-primary/20 transition-all" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
-                <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${a.color}`}>{a.category}</span>
+                <span className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${a.color}`}>{a.category}</span>
                 <h3 className="text-base font-semibold font-display text-foreground mt-3">{a.title}</h3>
                 <div className="flex flex-wrap gap-3 text-xs text-muted-foreground mt-2">
                   <span>⏱ {a.duration}</span>

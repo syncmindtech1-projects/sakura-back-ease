@@ -27,6 +27,15 @@ const Disclaimer = () => (
         endorse and is not responsible for the products, services, or claims made by advertisers.
       </p>
 
+      <h2>Payments Asked for by Third-Party Sites</h2>
+      <p>
+        Many listings link to employer or third-party websites that we do not own or control. Some of
+        those sites may ask you for payments, such as application, training, interview, uniform or
+        "processing" fees. JobSphere does not charge job seekers and is not responsible for any payments or fees
+        asked for by other sites. A genuine employer will not ask you to pay to be hired. If you are asked
+        for payment, do not pay, and let us know through our Contact page so we can review the listing.
+      </p>
+
       <h2>External Links Disclaimer</h2>
       <p>
         The Site may contain links to external websites not provided or maintained by JobSphere. We
