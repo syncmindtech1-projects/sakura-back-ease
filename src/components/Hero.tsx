@@ -47,9 +47,9 @@ const Hero = () => {
   // Real numbers from the live feed (not hardcoded).
   const stats = useMemo(
     () => [
-      { icon: Briefcase, label: "Live jobs", value: jobs.length, suffix: "", fixed: false },
+      { icon: Briefcase, label: "Live jobs", value: jobs.length, suffix: "+", fixed: false },
       { icon: Globe2, label: "Countries covered", value: countries, suffix: "", fixed: true },
-      { icon: LayoutGrid, label: "Industries hiring", value: new Set(jobs.map((j) => j.category)).size, suffix: "", fixed: false },
+      { icon: LayoutGrid, label: "Industries hiring", value: new Set(jobs.map((j) => j.category)).size, suffix: "+", fixed: false },
       { icon: BadgeCheck, label: "Free for job seekers", value: 100, suffix: "%", fixed: true },
     ],
     [jobs, countries],
