@@ -48,8 +48,8 @@ const costs = ["Any cost", "Free", "Paid"] as const;
 
 const costStyle: Record<Cost, string> = {
   Free: "bg-primary/10 text-primary",
-  "Free + paid certificate": "bg-[hsl(158_55%_42%/0.15)] text-[hsl(162_62%_22%)]",
-  Paid: "bg-amber-100 text-amber-900",
+  "Free + paid certificate": "bg-tint text-primary",
+  Paid: "bg-orange-100 text-orange-900",
   Varies: "bg-secondary text-secondary-foreground",
 };
 

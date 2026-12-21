@@ -46,7 +46,7 @@ const VideoShowcase = () => {
   return (
     <section ref={ref} className="relative py-16 md:py-24 overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-[0.08]"
+        className="absolute inset-0 bg-cover bg-center grayscale opacity-[0.08]"
         style={{ backgroundImage: `url(${heroBg})` }}
         aria-hidden
       />

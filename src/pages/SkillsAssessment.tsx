@@ -127,7 +127,7 @@ const SkillsAssessment = () => {
   const retry = () => { setAnswers([]); setStep(0); setDone(false); };
   const score = active ? answers.filter((a, i) => a === active.questions[i].answer).length : 0;
   const pct = active ? Math.round((score / active.questions.length) * 100) : 0;
-  const grade = pct >= 80 ? { label: "Expert", color: "text-emerald-600" } : pct >= 60 ? { label: "Proficient", color: "text-amber-600" } : { label: "Learning", color: "text-rose-600" };
+  const grade = pct >= 80 ? { label: "Expert", color: "text-blue-700" } : pct >= 60 ? { label: "Proficient", color: "text-orange-700" } : { label: "Learning", color: "text-rose-600" };
 
   return (
     <PageLayout>

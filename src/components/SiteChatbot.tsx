@@ -60,7 +60,7 @@ const SiteChatbot = () => {
       {/* Floating trigger */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-5 right-5 z-50 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-2xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
+        className="fixed bottom-5 right-5 z-50 h-14 w-14 rounded-full bg-highlight text-highlight-foreground shadow-2xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
         aria-label={open ? "Close assistant" : "Open assistant"}
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}

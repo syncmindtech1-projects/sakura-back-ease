@@ -291,7 +291,7 @@ const SubmissionsPanel = ({ subs, onApprove, onReject, onDelete, onEdit }: any) 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 <p className="font-semibold truncate">{s.title}</p>
-                <span className={`text-xs px-2 py-0.5 rounded-full uppercase font-bold ${s.status === "pending" ? "bg-yellow-100 text-yellow-800" : s.status === "approved" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>{s.status}</span>
+                <span className={`text-xs px-2 py-0.5 rounded-full uppercase font-bold ${s.status === "pending" ? "bg-orange-100 text-orange-800" : s.status === "approved" ? "bg-blue-100 text-blue-800" : "bg-red-100 text-red-800"}`}>{s.status}</span>
               </div>
               <p className="text-xs text-muted-foreground">{s.company} · {s.location || "—"} · {s.contact_email}</p>
               <p className="text-xs text-muted-foreground mt-1">{s.job_type || "—"} · {s.category || "—"} · {s.salary || "Salary not stated"} · {fmt(s.created_at)}</p>
@@ -303,7 +303,7 @@ const SubmissionsPanel = ({ subs, onApprove, onReject, onDelete, onEdit }: any) 
               <button onClick={() => onEdit(s)} className="text-xs px-3 py-2 rounded-lg border border-border inline-flex items-center gap-1"><Pencil size={12} /> Edit</button>
               {s.status === "pending" && (
                 <>
-                  <button onClick={() => onApprove(s.id)} className="text-xs px-3 py-2 rounded-lg bg-green-600 text-white inline-flex items-center gap-1"><Check size={12} /> Approve</button>
+                  <button onClick={() => onApprove(s.id)} className="text-xs px-3 py-2 rounded-lg bg-blue-600 text-white inline-flex items-center gap-1"><Check size={12} /> Approve</button>
                   <button onClick={() => onReject(s.id)} className="text-xs px-3 py-2 rounded-lg bg-red-600 text-white inline-flex items-center gap-1"><X size={12} /> Reject</button>
                 </>
               )}
@@ -364,7 +364,7 @@ const DeletedPanel = ({ deleted, onView, onRestore, onPurge, onPurgeAll }: any) 
               <td className="p-3 text-muted-foreground">{fmt(j.deleted_at)}</td>
               <td className="p-3 text-right whitespace-nowrap">
                 <button onClick={() => onView(j)} className="p-2 hover:bg-secondary rounded" title="View"><Eye size={14} /></button>
-                <button onClick={() => onRestore(j.id)} className="p-2 hover:bg-green-100 text-green-700 rounded" title="Restore"><RotateCcw size={14} /></button>
+                <button onClick={() => onRestore(j.id)} className="p-2 hover:bg-blue-100 text-blue-700 rounded" title="Restore"><RotateCcw size={14} /></button>
                 <button onClick={() => onPurge(j.id)} className="p-2 hover:bg-red-100 text-red-600 rounded" title="Remove permanently"><Trash2 size={14} /></button>
               </td>
             </tr>
@@ -389,7 +389,7 @@ const AdsPanel = ({ ads, onEdit, onNew, onDelete }: any) => (
               <h3 className="font-bold font-display">{slot.label}</h3>
             </div>
             {ad ? (
-              <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800 font-semibold">Live</span>
+              <span className="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800 font-semibold">Live</span>
             ) : (
               <span className="text-xs px-2 py-1 rounded-full bg-muted text-muted-foreground">Empty</span>
             )}
@@ -509,14 +509,14 @@ const LeadsPanel = ({ leads, onApprove, onReject }: any) => (
         <div key={l.id} className="p-4">
           <p className="font-semibold flex items-center gap-2">
             {l.advertiser_name} <span className="text-xs text-muted-foreground">· {l.contact_email}</span>
-            <span className={`text-xs px-2 py-0.5 rounded-full uppercase font-bold ${(l.status ?? "pending") === "pending" ? "bg-yellow-100 text-yellow-800" : l.status === "approved" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>{l.status ?? "pending"}</span>
+            <span className={`text-xs px-2 py-0.5 rounded-full uppercase font-bold ${(l.status ?? "pending") === "pending" ? "bg-orange-100 text-orange-800" : l.status === "approved" ? "bg-blue-100 text-blue-800" : "bg-red-100 text-red-800"}`}>{l.status ?? "pending"}</span>
           </p>
           <p className="text-xs text-muted-foreground">{l.company || "—"} · Budget: {l.budget || "—"} · Type: {l.ad_type || "—"}</p>
           {l.video_url && <p className="text-xs text-primary">{l.video_url}</p>}
           <p className="text-sm mt-1">{l.message}</p>
           {(l.status ?? "pending") === "pending" && (
             <div className="flex gap-2 mt-3">
-              <button onClick={() => onApprove(l.id)} className="text-xs px-3 py-2 rounded-lg bg-green-600 text-white inline-flex items-center gap-1"><Check size={12} /> Approve</button>
+              <button onClick={() => onApprove(l.id)} className="text-xs px-3 py-2 rounded-lg bg-blue-600 text-white inline-flex items-center gap-1"><Check size={12} /> Approve</button>
               <button onClick={() => onReject(l.id)} className="text-xs px-3 py-2 rounded-lg bg-red-600 text-white inline-flex items-center gap-1"><X size={12} /> Reject</button>
             </div>
           )}
