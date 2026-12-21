@@ -39,7 +39,7 @@ const Jobs = () => {
 
   return (
     <PageLayout>
-      <section className="bg-primary text-primary-foreground py-10 md:py-14">
+      <section className="text-primary-foreground py-10 md:py-14" style={{ background: "linear-gradient(90deg, #062C1D 0%, #0A3B29 50%, #062C1D 100%)" }}>
         <div className="container mx-auto px-4 md:px-8">
           <motion.h1 className="text-3xl md:text-5xl font-bold font-display mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             Browse All Jobs

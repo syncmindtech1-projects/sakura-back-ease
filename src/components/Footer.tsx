@@ -67,7 +67,7 @@ const Footer = () => {
         <div className="border-t border-background/10 mt-8 pt-5 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-center md:text-left">
             <p className="text-sm text-background/70">© {new Date().getFullYear()} JobSphere. All rights reserved.</p>
-            <p className="text-sm text-background/70 mt-1">JobSphere is not responsible for payments asked for by third-party sites.</p>
+            <p className="text-sm text-background/70 mt-1">JobSphere is not responsible for payments asked for by third-party sites. If someone claiming to represent JobSphere is requesting a payment from you, please <Link to="/contact" className="underline hover:text-background">let us know</Link>.</p>
           </div>
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link to="/privacy-policy" className="text-sm text-background/70 hover:text-background/70 transition-colors">Privacy Policy</Link>
