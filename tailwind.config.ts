@@ -25,6 +25,12 @@ export default {
         sm: ["0.9375rem", { lineHeight: "1.4rem" }],
         base: ["1.0625rem", { lineHeight: "1.65rem" }],
         lg: ["1.1875rem", { lineHeight: "1.8rem" }],
+        xl: ["1.3125rem", { lineHeight: "1.85rem" }],
+        "2xl": ["1.625rem", { lineHeight: "2.1rem" }],
+        "3xl": ["2.0625rem", { lineHeight: "2.4rem" }],
+        "4xl": ["2.5rem", { lineHeight: "2.75rem" }],
+        "5xl": ["3.25rem", { lineHeight: "1.05" }],
+        "6xl": ["4rem", { lineHeight: "1.05" }],
         "display": ["3rem", { lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500" }],
       },
       colors: {

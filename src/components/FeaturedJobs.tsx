@@ -24,7 +24,7 @@ const FeaturedJobs = () => {
     <section className="py-14 md:py-20 bg-cream">
       <div className="container mx-auto px-4 md:px-8">
         <motion.header variants={stagger(0.08)} {...inViewOnce} className="mb-8 md:mb-10">
-          <motion.h2 variants={fadeUp} className="font-display text-2xl md:text-[32px] font-semibold tracking-tight text-foreground">
+          <motion.h2 variants={fadeUp} className="font-display text-2xl md:text-[35px] font-semibold tracking-tight text-foreground">
             Featured <Highlight>Job Offers</Highlight>
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-2 text-sm md:text-base text-muted-foreground">
