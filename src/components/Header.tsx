@@ -106,12 +106,6 @@ const Header = () => {
     }
   };
 
-  useEffect(() => {
-    if (menuOpen) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
   useEffect(() => () => clearTimeout(megaTimeout.current), []);
 
   const renderMegaMenu = (label: string) => {
@@ -253,17 +247,17 @@ const Header = () => {
         </div>
       </header>
 
-      {/* MOBILE FULLSCREEN MENU */}
+      {/* MOBILE SIDE MENU: leaves part of the page visible, and the page stays scrollable */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-background flex flex-col"
+            className="fixed inset-y-0 right-0 z-[60] w-[80%] max-w-sm bg-background border-l border-border shadow-2xl overflow-y-auto overscroll-contain"
           >
             {/* Mobile header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-border shrink-0">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border sticky top-0 z-10 bg-background">
               <Link to="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2">
                 <div className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center text-primary-foreground font-bold text-lg font-display">J</div>
                 <span className="text-xl font-bold font-display text-foreground">Job<span className="text-gradient">Sphere</span></span>
@@ -291,7 +285,7 @@ const Header = () => {
             </div>
 
             {/* Mobile nav items */}
-            <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-1">
+            <nav className="px-4 py-4 space-y-1">
               {navItems.map((item, idx) => {
                 const subs = mobileSubMenus[item.label];
                 const isExpanded = mobileExpanded === item.label;
@@ -349,10 +343,9 @@ const Header = () => {
                   </motion.div>
                 );
               })}
-            </nav>
 
-            {/* Mobile bottom actions */}
-            <div className="px-4 pb-6 pt-2 border-t border-border space-y-3 shrink-0">
+            {/* Account actions: follow the last link and scroll with the menu */}
+            <div className="pb-6 pt-4 mt-3 border-t border-border space-y-3">
               <div className="flex gap-2">
                 <Link to="/saved-jobs" onClick={() => setMenuOpen(false)} className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-secondary text-foreground font-medium text-sm">
                   <Heart size={16} /> Saved ({savedCount})
@@ -375,6 +368,7 @@ const Header = () => {
                 Post a Job — It's Free
               </Link>
             </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

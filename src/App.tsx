@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig, motion } from "framer-motion";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { lazy, type ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import RouteTransition from "./components/RouteTransition";
 import ScrollUI from "./components/ScrollUI";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -52,6 +52,13 @@ const PageFade = ({ children }: { children: ReactNode }) => {
   );
 };
 
+const PageLoading = () => (
+  <div role="status" className="min-h-screen flex items-center justify-center">
+    <span className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+    <span className="sr-only">Loading page</span>
+  </div>
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <MotionConfig reducedMotion="user">
@@ -65,6 +72,8 @@ const App = () => (
             <ScrollUI />
             <RouteSeo />
             <PageFade>
+            {/* Shown while a lazy page downloads; without it, navigating blanks the whole app. */}
+            <Suspense fallback={<PageLoading />}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/jobs" element={<Jobs />} />
@@ -97,6 +106,7 @@ const App = () => (
               <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
             </PageFade>
           </SavedJobsProvider>
         </AuthProvider>
