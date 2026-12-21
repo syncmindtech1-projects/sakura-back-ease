@@ -72,7 +72,7 @@ const Jobs = () => {
           <div className="flex flex-col lg:flex-row gap-8">
             <aside className={`lg:w-64 shrink-0 space-y-6 ${showFilters ? 'block' : 'hidden lg:block'}`}>
               <div className="bg-card rounded-2xl border border-border p-5">
-                <h3 className="text-sm font-semibold text-foreground mb-3">Job Type</h3>
+                <h2 className="text-sm font-semibold text-foreground mb-3">Job Type</h2>
                 <div className="space-y-2">
                   {jobTypes.map((t) => (
                     <button key={t} onClick={() => setTypeFilter(t)} className={`w-full text-left text-sm px-3 py-2 rounded-lg transition-colors ${typeFilter === t ? 'bg-primary/10 text-primary font-semibold' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'}`}>
@@ -83,7 +83,7 @@ const Jobs = () => {
               </div>
 
               <div className="bg-card rounded-2xl border border-border p-5">
-                <h3 className="text-sm font-semibold text-foreground mb-3">Country</h3>
+                <h2 className="text-sm font-semibold text-foreground mb-3">Country</h2>
                 <div className="space-y-2">
                   {countries.map((l) => (
                     <button key={l} onClick={() => setCountry(l)} className={`w-full text-left text-sm px-3 py-2 rounded-lg transition-colors ${country === l ? 'bg-primary/10 text-primary font-semibold' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'}`}>
@@ -147,7 +147,7 @@ const Jobs = () => {
                           <div className="flex items-center gap-2 flex-wrap mb-1">
                             {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>}
                                                       </div>
-                          <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{job.title}</h3>
+                          <h2 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{job.title}</h2>
                           <p className="text-sm text-muted-foreground">{job.employer}</p>
                           <p className="text-xs text-muted-foreground mt-1 line-clamp-3">{job.description}</p>
                           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mt-2">

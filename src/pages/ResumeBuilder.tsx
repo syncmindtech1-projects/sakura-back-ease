@@ -1,6 +1,7 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
-import { motion } from "framer-motion";
 import { Download, Eye, Palette, Zap, ArrowRight, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -76,19 +77,15 @@ const ResumeBuilder = () => {
         }
       `}</style>
 
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14 no-print">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            Resume Builder
-          </motion.h1>
-          <p className="text-lg text-muted-foreground max-w-2xl">Fill in your details on the left, preview live on the right, then download as PDF — free and instant.</p>
-        </div>
-      </section>
+      <PageHero className="no-print"
+        title={<>Resume <Highlight>Builder</Highlight></>}
+        subtitle={<>Fill in your details on the left, preview live on the right, then download as PDF — free and instant.</>}
+      />
 
       <section className="py-8 md:py-10 no-print">
         <div className="container mx-auto px-4 md:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {features.map((f, i) => (
+            {features.map((f) => (
               <div key={f.title} className="bg-card rounded-xl border border-border p-4">
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3"><f.icon size={18} className="text-primary" /></div>
                 <h3 className="text-sm font-semibold text-foreground">{f.title}</h3>
@@ -198,7 +195,7 @@ const ResumeBuilder = () => {
                   <div key={i} className="mb-3">
                     <div className="flex items-baseline justify-between">
                       <p className="font-semibold text-gray-900">{e.role || "Role"} <span className="text-gray-500 font-normal">— {e.company || "Company"}</span></p>
-                      <span className="text-[11px] text-gray-500">{e.period}</span>
+                      <span className="text-xs text-gray-500">{e.period}</span>
                     </div>
                     {e.details && (
                       <ul className="mt-1 ml-4 list-disc text-[12.5px] text-gray-700 space-y-0.5">
@@ -216,7 +213,7 @@ const ResumeBuilder = () => {
                 {education.filter((e) => e.degree || e.school).map((e, i) => (
                   <div key={i} className="flex items-baseline justify-between mb-1">
                     <p className="text-gray-800"><strong>{e.degree || "Degree"}</strong> — {e.school || "School"}</p>
-                    <span className="text-[11px] text-gray-500">{e.period}</span>
+                    <span className="text-xs text-gray-500">{e.period}</span>
                   </div>
                 ))}
               </section>
@@ -226,7 +223,7 @@ const ResumeBuilder = () => {
                   <h2 className="text-sm font-bold uppercase tracking-wider mb-2" style={{ color: template.accent }}>Skills</h2>
                   <div className="flex flex-wrap gap-1.5">
                     {skillsList.map((s) => (
-                      <span key={s} className="text-[11px] px-2 py-0.5 rounded-md" style={{ backgroundColor: `${template.accent}15`, color: template.accent }}>{s}</span>
+                      <span key={s} className="text-xs px-2 py-0.5 rounded-md" style={{ backgroundColor: `${template.accent}15`, color: template.accent }}>{s}</span>
                     ))}
                   </div>
                 </section>
@@ -246,14 +243,14 @@ const ResumeBuilder = () => {
 const Field = ({ label, value, onChange, placeholder, full }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; full?: boolean }) => (
   <div className={full ? "sm:col-span-2" : ""}>
     <label className="text-xs font-semibold text-foreground mb-1 block">{label}</label>
-    <input type="text" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
+    <input type="text" aria-label={label} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary" />
   </div>
 );
 
 const TextArea = ({ label, value, onChange, rows = 3, full }: { label: string; value: string; onChange: (v: string) => void; rows?: number; full?: boolean }) => (
   <div className={full ? "sm:col-span-2" : ""}>
     <label className="text-xs font-semibold text-foreground mb-1 block">{label}</label>
-    <textarea rows={rows} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary resize-none" />
+    <textarea aria-label={label} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary resize-none" />
   </div>
 );
 

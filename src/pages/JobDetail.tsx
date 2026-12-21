@@ -9,6 +9,7 @@ import RichJobDescription from "@/components/RichJobDescription";
 import AdsBanner from "@/components/AdsBanner";
 import { useSavedJobs } from "@/contexts/SavedJobsContext";
 import { useToast } from "@/hooks/use-toast";
+import ScamNotice from "@/components/ScamNotice";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -196,6 +197,7 @@ const JobDetail = () => {
               </button>
             </div>
           </motion.div>
+          <ScamNotice className="mt-6" />
         </div>
       </section>
 
@@ -259,6 +261,7 @@ const JobDetail = () => {
                     Browse More Jobs
                   </Link>
                 </div>
+                <ScamNotice className="mt-5" />
               </motion.div>
             </div>
 

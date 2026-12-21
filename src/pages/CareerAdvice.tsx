@@ -1,4 +1,6 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Clock, User, Search, X, CheckCircle } from "lucide-react";
@@ -143,16 +145,14 @@ const CareerAdvice = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(45,40%,96%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.h1 className="text-3xl md:text-5xl font-bold font-display text-foreground mb-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            Career Advice
-          </motion.h1>
-          <p className="text-muted-foreground mb-6">Expert tips to level up your career — click any article to read the full guide.</p>
-          <div className="flex flex-col sm:flex-row gap-3">
+      <PageHero
+        title={<>Career <Highlight>Advice</Highlight></>}
+        subtitle={<>Expert tips to level up your career — click any article to read the full guide.</>}
+      >
+        <div className="flex flex-col sm:flex-row gap-3">
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-card border border-border max-w-md flex-1">
               <Search size={18} className="text-muted-foreground" />
-              <input type="text" placeholder="Search articles..." value={search} onChange={(e) => setSearch(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
+              <input aria-label="Search articles..." type="text" placeholder="Search articles..." value={search} onChange={(e) => setSearch(e.target.value)} className="bg-transparent w-full text-sm text-foreground placeholder:text-muted-foreground outline-none" />
             </div>
             <div className="flex gap-2 flex-wrap">
               {tags.map((t) => (
@@ -162,8 +162,7 @@ const CareerAdvice = () => {
               ))}
             </div>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -172,8 +171,8 @@ const CareerAdvice = () => {
               <motion.article key={a.title} onClick={() => setOpenArticle(a)} className="group bg-card rounded-2xl border border-border overflow-hidden hover:shadow-elevated hover:border-primary/30 transition-all cursor-pointer text-left" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
                 <img src={a.image} alt={a.title} loading="lazy" className="h-40 w-full object-cover" />
                 <div className="p-6">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary/10 text-primary">{a.tag}</span>
-                  <h3 className="text-lg font-semibold font-display text-foreground mt-3 mb-2 group-hover:text-primary transition-colors leading-snug">{a.title}</h3>
+                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary/10 text-primary">{a.tag}</span>
+                  <h2 className="text-lg font-semibold font-display text-foreground mt-3 mb-2 group-hover:text-primary transition-colors leading-snug">{a.title}</h2>
                   <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{a.excerpt}</p>
                   <div className="flex items-center justify-between text-xs text-muted-foreground mt-4 pt-4 border-t border-border">
                     <div className="flex items-center gap-3">
@@ -197,7 +196,7 @@ const CareerAdvice = () => {
           <motion.div className="fixed inset-0 z-[70] bg-black/60 flex items-end md:items-center justify-center p-0 md:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpenArticle(null)}>
             <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} onClick={(e) => e.stopPropagation()} className="bg-card w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl md:rounded-3xl border border-border shadow-elevated">
               <div className="sticky top-0 bg-card/95 backdrop-blur border-b border-border px-6 py-4 flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary/10 text-primary">{openArticle.tag}</span>
+                <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary/10 text-primary">{openArticle.tag}</span>
                 <button onClick={() => setOpenArticle(null)} className="p-1.5 rounded-lg hover:bg-secondary"><X size={18} /></button>
               </div>
               <div className="px-6 py-6 md:px-10 md:py-8">

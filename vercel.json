@@ -6,6 +6,7 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!ads\\.txt$).*)", "destination": "/index.html" }
+    { "source": "/((?!ads\\.txt$|api/|sitemap[^/]*\\.xml$).*)", "destination": "/index.html" },
+    { "source": "/sitemap-jobs.xml", "destination": "/api/sitemap-jobs" }
   ]
 }

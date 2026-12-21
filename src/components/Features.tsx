@@ -17,9 +17,9 @@ const features = [
 
 const Features = () => {
   return (
-    <section className="py-16 md:py-24">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <motion.span
             className="text-sm font-semibold text-primary uppercase tracking-wider"
             initial={{ opacity: 0 }}
@@ -38,21 +38,23 @@ const Features = () => {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:grid-flow-col md:grid-rows-3 gap-3">
           {features.map((feat, i) => (
             <motion.div
               key={feat.title}
-              className="group p-6 rounded-2xl border border-border bg-card hover:shadow-elevated hover:border-primary/20 transition-all duration-300"
+              className="group flex items-center gap-4 p-3 rounded-xl border border-border bg-card hover:shadow-elevated hover:border-primary/20 transition-all duration-300"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
             >
-              <div className="w-16 h-16 rounded-xl overflow-hidden mb-4 group-hover:scale-105 transition-transform">
-                <img src={feat.image} alt={feat.title} loading="lazy" width={64} height={64} className="w-full h-full object-cover" />
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg">
+                <img src={feat.image} alt={feat.title} loading="lazy" width={64} height={64} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
               </div>
-              <h3 className="text-lg font-semibold font-display text-foreground mb-2">{feat.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{feat.desc}</p>
+              <div className="min-w-0">
+                <h3 className="text-base font-semibold font-display text-foreground mb-0.5">{feat.title}</h3>
+                <p className="text-sm text-muted-foreground leading-snug">{feat.desc}</p>
+              </div>
             </motion.div>
           ))}
         </div>

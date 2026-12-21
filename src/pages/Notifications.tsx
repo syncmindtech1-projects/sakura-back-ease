@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import EmptyState from "@/components/EmptyState";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Bell, CheckCheck, Loader2 } from "lucide-react";
+import { Bell, CheckCheck } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface Notif {
@@ -34,6 +36,7 @@ const Notifications = () => {
       const { data } = await supabase
         .from("notifications")
         .select("*")
+        .eq("user_id", user.id)
         .order("created_at", { ascending: false })
         .limit(100);
       if (!cancelled) { setItems((data ?? []) as Notif[]); setBusy(false); }
@@ -57,29 +60,33 @@ const Notifications = () => {
 
   return (
     <PageLayout>
-      <section className="py-8 md:py-12 min-h-[60vh]">
-        <div className="container mx-auto px-4 md:px-8 max-w-3xl">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-2xl md:text-3xl font-bold font-display text-foreground flex items-center gap-2"><Bell size={22} /> Notifications</h1>
-              <p className="text-sm text-muted-foreground">Latest jobs and updates for you.</p>
-            </div>
-            {items.some((n) => !n.read) && (
-              <button onClick={markAllRead} className="text-xs font-semibold text-primary inline-flex items-center gap-1 hover:underline">
-                <CheckCheck size={14} /> Mark all read
-              </button>
-            )}
-          </div>
+      <PageHero
+        art={false}
+        title={<><Bell className="mr-2 mb-1 inline text-primary" size={28} />Notifications</>}
+        subtitle="Latest jobs and updates for you."
+      >
+        {items.some((n) => !n.read) && (
+          <button onClick={markAllRead} className="press inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary hover:bg-tint">
+            <CheckCheck size={14} /> Mark all read
+          </button>
+        )}
+      </PageHero>
 
+      <section className="py-8 md:py-12 min-h-[40vh]">
+        <div className="container mx-auto px-4 md:px-8 max-w-3xl">
           {busy ? (
-            <div className="flex justify-center py-12"><Loader2 className="animate-spin text-muted-foreground" /></div>
-          ) : items.length === 0 ? (
-            <div className="text-center py-16 bg-card border border-border rounded-2xl">
-              <Bell size={40} className="mx-auto mb-3 text-primary" />
-              <p className="text-foreground font-semibold">No notifications yet</p>
-              <p className="text-sm text-muted-foreground mt-1">You'll be notified when new jobs are posted.</p>
-              <Link to="/jobs" className="mt-4 inline-block text-primary font-semibold text-sm hover:underline">Browse jobs →</Link>
+            <div className="space-y-2" aria-busy="true" aria-label="Loading notifications">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className={`h-[78px] animate-pulse rounded-xl ${i % 2 ? "bg-cream" : "bg-tint"}`} style={{ animationDelay: `${i * 90}ms` }} />
+              ))}
             </div>
+          ) : items.length === 0 ? (
+            <EmptyState
+              icon={Bell}
+              title="No notifications yet"
+              description="You'll be notified when new jobs are posted."
+              action={<Link to="/jobs" className="press rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Browse jobs</Link>}
+            />
           ) : (
             <div className="space-y-2">
               {items.map((n, i) => (
@@ -89,7 +96,7 @@ const Notifications = () => {
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-foreground">{n.title}</p>
                       {n.body && <p className="text-xs text-muted-foreground mt-1">{n.body}</p>}
-                      <p className="text-[10px] text-muted-foreground mt-2">{new Date(n.created_at).toLocaleString()}</p>
+                      <p className="text-xs text-muted-foreground mt-2">{new Date(n.created_at).toLocaleString()}</p>
                     </div>
                     {n.link && (
                       <Link to={n.link} className="text-xs font-semibold text-primary hover:underline shrink-0">View →</Link>

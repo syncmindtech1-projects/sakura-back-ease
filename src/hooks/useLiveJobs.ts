@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Job } from "@/lib/jobData";
+import { decodeEntities } from "@/lib/decodeEntities";
 import {
   setLiveJobsCache,
   inferCategory,
@@ -81,54 +82,22 @@ let cache: Job[] | null = null;
 let inflight: Promise<Job[]> | null = null;
 
 const fetchJobs = async (): Promise<Job[]> => {
-  const [feed, posted] = await Promise.all([
-    supabase
-      .from("jobs")
-      .select(
-        "id,title,employer,location,country,industry_sector,type,amount,description,url_link,source,posted_at,first_seen_at",
-      )
-      .eq("status", "active")
-      .order("posted_at", { ascending: false, nullsFirst: false })
-      .order("first_seen_at", { ascending: false })
-      .limit(1000),
-    // Employer-posted jobs; RLS only returns the ones marked is_published.
-    supabase
-      .from("posted_jobs")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(300),
-  ]);
-  const data = feed.data;
+  const { data } = await supabase
+    .from("jobs")
+    .select(
+      "id,title,employer,location,country,industry_sector,type,amount,description,url_link,source,posted_at,first_seen_at",
+    )
+    .eq("status", "active")
+    .order("posted_at", { ascending: false, nullsFirst: false })
+    .order("first_seen_at", { ascending: false })
+    .limit(1000);
 
-  const postedJobs: Job[] = (posted.data ?? []).map((p: any) => ({
-    id: `posted-${p.id}`,
-    title: p.title,
-    company: p.company,
-    location: p.location ?? "Uganda",
-    type: normaliseType(p.job_type),
-    category: p.category ?? "General",
-    salary: p.salary ?? "Not disclosed",
-    posted: relative(p.created_at),
-    featured: true,
-    remote: /remote/i.test(`${p.location ?? ""} ${p.job_type ?? ""}`),
-    description: p.description ?? "",
-    tags: [p.category, p.job_type].filter(Boolean) as string[],
-    applyUrl: buildApplyLink({
-      applyUrl: p.apply_url,
-      contactEmail: p.contact_email,
-      title: p.title,
-      company: p.company,
-    }),
-    contactEmail: p.contact_email ?? undefined,
-    source: "JobSphere",
-  }));
-
-  const feedJobs: Job[] = (data ?? [])
+  const all: Job[] = (data ?? [])
     .filter((s: any) => !!s.url_link)
     .map((s: any) => {
-      const title = s.title as string;
+      const title = decodeEntities(s.title as string);
       const country = clean(s.country) || "East Africa";
-      const location = clean(s.location) || country;
+      const location = decodeEntities(clean(s.location)) || country;
       const category = resolveCategory(
         clean(s.industry_sector),
         title,
@@ -140,7 +109,8 @@ const fetchJobs = async (): Promise<Job[]> => {
       return {
         id: `sc-${s.id}`,
         title,
-        company: clean(s.employer) || `Employer via ${s.source}`,
+        company:
+          decodeEntities(clean(s.employer)) || `Employer via ${s.source}`,
         location,
         type: normaliseType(s.type),
         category,
@@ -158,7 +128,6 @@ const fetchJobs = async (): Promise<Job[]> => {
       } as Job;
     });
 
-  const all = [...postedJobs, ...feedJobs];
   cache = all;
   setLiveJobsCache(all);
   return all;

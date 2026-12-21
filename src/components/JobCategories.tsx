@@ -1,86 +1,63 @@
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { useJobCategories } from "@/hooks/useLiveJobs";
-import catTech from "@/assets/cat-technology.jpg";
-import catHealth from "@/assets/cat-healthcare.jpg";
-import catFinance from "@/assets/cat-finance.jpg";
-import catConstruction from "@/assets/cat-construction.jpg";
-import catEducation from "@/assets/cat-education.jpg";
-import catMarketing from "@/assets/cat-marketing.jpg";
-import catManufacturing from "@/assets/cat-manufacturing.jpg";
-import catHospitality from "@/assets/cat-hospitality.jpg";
-import catTransportation from "@/assets/cat-transportation.jpg";
-import catRetail from "@/assets/cat-retail.jpg";
-import catEngineering from "@/assets/cat-engineering.jpg";
-import catLegal from "@/assets/cat-legal.jpg";
-
-const categoryImages: Record<string, string> = {
-  Technology: catTech,
-  Healthcare: catHealth,
-  Finance: catFinance,
-  Construction: catConstruction,
-  Education: catEducation,
-  Marketing: catMarketing,
-  Manufacturing: catManufacturing,
-  Hospitality: catHospitality,
-  Transportation: catTransportation,
-  Retail: catRetail,
-  Engineering: catEngineering,
-  Legal: catLegal,
-};
+import { getCategoryIcon } from "@/lib/categoryIcons";
+import { inViewOnce, popIn, stagger, fadeUp } from "@/lib/motion";
+import Highlight from "@/components/motion/Highlight";
+import TiltCard from "@/components/motion/TiltCard";
 
 const JobCategories = () => {
-  const { categories: jobCategories } = useJobCategories();
-  return (
-    <section className="py-16 md:py-24 border-t border-border bg-background">
-      <div className="container mx-auto px-4 md:px-8">
-        <header className="mb-10 pb-6 border-b border-border flex items-end justify-between">
-          <div>
-            <span className="eyebrow">The Index</span>
-            <h2 className="serif text-3xl md:text-5xl mt-3 text-foreground">Browse by industry</h2>
-          </div>
-          <p className="hidden md:block text-sm text-muted-foreground max-w-xs">
-            Roles are grouped by discipline, then ranked by recency and hiring velocity.
-          </p>
-        </header>
+  const { categories, loading } = useJobCategories();
+  const total = categories.reduce((n, c) => n + c.count, 0);
 
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-border">
-          {jobCategories.map((cat, i) => (
-            <li key={cat.name}>
-              <Link
-                to={`/categories/${cat.name.toLowerCase()}`}
-                className="group flex flex-col h-full border-r border-b border-border bg-card hover:bg-secondary/40 transition-colors"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-border">
-                  <img
-                    src={categoryImages[cat.name] || catTech}
-                    alt={`${cat.name} jobs in Uganda and East Africa on JobSphere`}
-                    loading="lazy"
-                    width={480}
-                    height={300}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                  />
-                  <span className="absolute top-3 left-3 eyebrow bg-background/85 px-2 py-1 backdrop-blur-sm">
-                    №{String(i + 1).padStart(2, '0')}
+  return (
+    <section className="py-14 md:py-20 bg-background">
+      <div className="container mx-auto px-4 md:px-8">
+        <motion.header variants={stagger(0.08)} {...inViewOnce} className="mb-8 md:mb-10 flex items-end justify-between gap-4">
+          <div>
+            <motion.h2 variants={fadeUp} className="font-display text-2xl md:text-[32px] font-semibold tracking-tight text-foreground">
+              Search by <Highlight>Category</Highlight>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="mt-2 text-sm md:text-base text-muted-foreground">
+              {loading ? "Browse jobs by industry" : `Browse ${total.toLocaleString()} open roles across ${categories.length} industries`}
+            </motion.p>
+          </div>
+          <motion.div variants={fadeUp}>
+            <Link to="/categories" className="group inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-primary">
+              All Categories
+              <ChevronRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+        </motion.header>
+
+        <motion.ul variants={stagger(0.05)} {...inViewOnce} className="group/grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+          {categories.map((cat) => {
+            const Icon = getCategoryIcon(cat.name);
+            return (
+              <motion.li key={cat.name} variants={popIn} className="transition-opacity duration-300 md:group-hover/grid:[&:not(:hover)]:opacity-60">
+                <TiltCard className="h-full rounded-2xl">
+                <Link
+                  to={`/categories/${cat.name.toLowerCase()}`}
+                  className="group flex h-full flex-col items-center rounded-2xl bg-tint px-3 py-6 text-center transition-all duration-300 hover:bg-tint-strong hover:shadow-elevated"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-card shadow-card transition-all duration-300 group-hover:scale-110 group-hover:bg-primary">
+                    <Icon size={24} className="text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
                   </span>
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="serif text-xl text-foreground group-hover:text-primary transition-colors">{cat.name}</h3>
-                    <span className="text-xs text-muted-foreground num shrink-0">{cat.count.toLocaleString()} roles</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2 leading-relaxed">{(cat as any).description}</p>
-                  <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground truncate">
-                      {((cat as any).roles || []).slice(0, 2).join(' · ')}
-                    </span>
-                    <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all shrink-0" />
-                  </div>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ol>
+                  <h3 className="mt-4 font-display text-sm md:text-[15px] font-semibold leading-snug text-foreground">{cat.name}</h3>
+                  {loading ? (
+                    <span className="mt-2 h-3 w-20 animate-pulse rounded bg-muted-foreground/20" />
+                  ) : (
+                    <p className="mt-1.5 text-xs text-muted-foreground num">
+                      {cat.count.toLocaleString()} open {cat.count === 1 ? "position" : "positions"}
+                    </p>
+                  )}
+                </Link>
+                </TiltCard>
+              </motion.li>
+            );
+          })}
+        </motion.ul>
       </div>
     </section>
   );

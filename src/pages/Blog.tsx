@@ -130,7 +130,7 @@ const Blog = () => {
                 />
               </Link>
               <div className="lg:col-span-5">
-                <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-primary/30 text-primary">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-primary/30 text-primary">
                   {featured.category}
                 </span>
                 <h2 className="blog-serif text-3xl md:text-[2.6rem] leading-[1.1] font-semibold text-foreground mt-4">
@@ -235,7 +235,7 @@ const Blog = () => {
                       />
                     </Link>
                     <div className="mt-5 flex-1 flex flex-col">
-                      <span className="blog-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                      <span className="blog-sans text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                         {p.category}
                       </span>
                       <h3 className="blog-serif text-xl md:text-[1.4rem] leading-snug font-semibold text-foreground mt-2">

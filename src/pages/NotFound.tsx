@@ -1,8 +1,9 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "@/components/PageLayout";
-import { Home, Search, ArrowLeft, SearchX } from "lucide-react";
+import { Home, Search, SearchX } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,6 +14,10 @@ const NotFound = () => {
 
   return (
     <PageLayout>
+      <Helmet>
+        <title>Page not found | JobSphere</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <section className="py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-8">
           <motion.div className="text-center max-w-lg mx-auto" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>

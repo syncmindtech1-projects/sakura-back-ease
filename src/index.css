@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Work+Sans:wght@400;500;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;450;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -48,10 +45,15 @@
     --input: 40 10% 88%;
     --ring: 162 62% 22%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
 
     --highlight: 30 60% 45%;
     --highlight-foreground: 0 0% 100%;
+
+    /* Soft surfaces used by hero bands and category tiles (pale emerald) and warm sections (cream). */
+    --tint: 160 28% 95%;
+    --tint-strong: 160 30% 90%;
+    --cream: 38 55% 95%;
 
     --sidebar-background: 40 20% 97%;
     --sidebar-foreground: 160 12% 18%;
@@ -83,6 +85,9 @@
     --border: 160 10% 18%;
     --input: 160 10% 18%;
     --ring: 162 50% 55%;
+    --tint: 160 14% 13%;
+    --tint-strong: 160 14% 17%;
+    --cream: 160 10% 12%;
   }
 }
 
@@ -93,23 +98,38 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-feature-settings: "ss01", "cv11";
-    font-weight: 450;
+    /* Body text: Montserrat. Headings (below) use Inter. */
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
   }
 
   html { scroll-behavior: smooth; }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Fraunces', 'Times New Roman', Georgia, serif;
-    font-weight: 500;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    font-weight: 600;
     letter-spacing: -0.02em;
     font-optical-sizing: auto;
   }
 
   h1 { letter-spacing: -0.035em; }
 
-  :focus-visible { outline: none; }
+  /* Visible keyboard focus everywhere. Mouse clicks don't trigger :focus-visible. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Honour the OS "reduce motion" setting for CSS animations and transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer components {
@@ -119,31 +139,38 @@
   .gradient-accent { background: hsl(var(--foreground)); }
   .gradient-warm { background: hsl(var(--foreground)); }
 
-  .shadow-card { box-shadow: none; }
-  .shadow-elevated { box-shadow: none; }
-  .shadow-soft { box-shadow: none; }
+  /* Quiet, low-spread shadows: enough to show hover/raised state without breaking the flat look. */
+  .shadow-card { box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05); }
+  .shadow-soft { box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05); }
+  .shadow-elevated { box-shadow: 0 10px 28px -14px hsl(var(--foreground) / 0.22); }
   .shadow-glow { box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.08); }
 
   .glass { @apply bg-card border border-border; backdrop-filter: none; }
 
   .text-gradient { color: hsl(var(--foreground)); background: none; -webkit-text-fill-color: currentColor; }
 
-  .card-lift { @apply transition-colors duration-200; }
+  .card-lift { @apply transition-[color,background-color,border-color,box-shadow,transform] duration-200; }
   .card-lift:hover { border-color: hsl(var(--foreground) / 0.35); }
+
+  /* Tactile feedback for buttons and button-like links: quick press-down on click/tap. */
+  .press {
+    @apply transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 ease-out;
+  }
+  .press:active:not(:disabled) { transform: scale(0.97); }
 
   /* Editorial primitives */
   .rule { @apply border-t border-border; }
   .eyebrow {
     @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground;
   }
-  .serif { font-family: 'Fraunces', Georgia, serif; }
+  .serif { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
   .num { font-variant-numeric: tabular-nums; }
 }
 
 @layer components {
-  .blog-serif { font-family: 'Source Serif 4', 'Fraunces', Georgia, serif; letter-spacing: -0.015em; }
-  .blog-sans { font-family: 'Work Sans', 'Inter', system-ui, sans-serif; }
-  .blog-body { font-family: 'Work Sans', 'Inter', system-ui, sans-serif; }
+  .blog-serif { font-family: 'Inter', system-ui, -apple-system, sans-serif; letter-spacing: -0.015em; }
+  .blog-sans { font-family: 'Montserrat', system-ui, sans-serif; }
+  .blog-body { font-family: 'Montserrat', system-ui, sans-serif; }
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
 }

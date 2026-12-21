@@ -8,6 +8,8 @@ export interface Job {
   
   salary: string;
   posted: string;
+  /** ISO timestamp of when the job was posted (used for the "New" badge). */
+  postedAt?: string;
   logo?: string;
   featured?: boolean;
   remote?: boolean;
@@ -21,6 +23,10 @@ export interface Job {
   contactEmail?: string;
   source?: string;
 }
+
+/** True when a job was posted within the last `days` days. */
+export const isFresh = (iso?: string | null, days = 3) =>
+  !!iso && Date.now() - new Date(iso).getTime() < days * 86400000;
 
 /** Keyword map used to classify scraped listings that arrive without a category. */
 const CATEGORY_KEYWORDS: [string, RegExp][] = [

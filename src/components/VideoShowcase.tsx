@@ -6,35 +6,35 @@ import heroBg from "@/assets/hero-bg.jpg";
 const demos = [
   {
     id: "search",
-    title: "Smart Job Search",
-    desc: "Find your perfect job in seconds with powerful filters and AI-powered recommendations",
+    title: "Fast Job Search",
+    desc: "Search live listings by keyword, location and job type — results update as you filter.",
     icon: Search,
     color: "hsl(var(--primary))",
-    steps: ["Type a keyword or job title", "Filter by location, type & salary", "Get instant matched results"],
+    steps: ["Type a keyword or job title", "Filter by country and job type", "See matching jobs instantly"],
   },
   {
     id: "save",
     title: "Save & Track Jobs",
-    desc: "Bookmark jobs you love and track your applications all in one place",
+    desc: "Bookmark the jobs you like and come back to them whenever you're ready.",
     icon: Heart,
     color: "hsl(var(--accent))",
-    steps: ["Click the heart icon on any job", "Access saved jobs from your dashboard", "Get notified when jobs expire"],
+    steps: ["Tap the bookmark on any job", "Open them from Saved Jobs", "Undo a save with one tap"],
   },
   {
     id: "apply",
-    title: "One-Click Apply",
-    desc: "Apply to any job with a single click — your profile does the rest",
+    title: "Apply Online",
+    desc: "Follow the Apply link to the employer's or hiring site's application page. JobSphere never charges you to apply.",
     icon: Send,
     color: "hsl(var(--highlight))",
-    steps: ["Build your profile once", "Click 'Apply Now' on any listing", "Track your application status"],
+    steps: ["Open any listing", "Click 'Apply Now'", "Apply on the linked site"],
   },
   {
     id: "resume",
-    title: "AI Resume Builder",
-    desc: "Create a professional resume in minutes with our intelligent builder",
+    title: "Free Resume Builder",
+    desc: "Create a clean, professional resume in minutes and download it as a PDF.",
     icon: FileText,
     color: "hsl(var(--accent))",
-    steps: ["Choose a professional template", "AI fills in your details", "Download and share instantly"],
+    steps: ["Fill in your details", "Preview it live", "Download it as a PDF"],
   },
 ];
 
@@ -53,11 +53,11 @@ const VideoShowcase = () => {
       <div className="absolute inset-0 bg-gradient-to-br from-secondary/60 via-background/80 to-primary/5" aria-hidden />
       <div className="relative container mx-auto px-4 md:px-8">
         <motion.div className="text-center mb-12" initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}}>
-          <span className="text-sm font-semibold text-primary uppercase tracking-wider">See It In Action</span>
+          <span className="text-sm font-semibold text-primary uppercase tracking-wider">How it works</span>
           <h2 className="text-3xl md:text-4xl font-bold font-display text-foreground mt-2">
             How JobSphere <span className="text-gradient">Works For You</span>
           </h2>
-          <p className="text-muted-foreground mt-3 max-w-lg mx-auto">Watch quick demos of our most powerful features</p>
+          <p className="text-muted-foreground mt-3 max-w-lg mx-auto">Four free tools that make your job search faster</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-5 gap-8 items-start">
@@ -81,7 +81,7 @@ const VideoShowcase = () => {
                         {demo.steps.map((step, j) => (
                           <motion.div key={j} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: j * 0.1 }}
                             className="flex items-center gap-2 text-xs text-muted-foreground">
-                            <span className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
+                            <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
                               style={{ backgroundColor: `${demo.color}15`, color: demo.color }}>{j + 1}</span>
                             {step}
                           </motion.div>
@@ -103,8 +103,8 @@ const VideoShowcase = () => {
                   <div className="w-3 h-3 rounded-full bg-[hsl(var(--highlight))]/40" />
                   <div className="w-3 h-3 rounded-full bg-accent/40" />
                 </div>
-                <div className="flex-1 bg-secondary rounded-lg px-3 py-1 text-[11px] text-muted-foreground text-center">
-                  jobsphere.com/{demos[activeDemo].id}
+                <div className="flex-1 bg-secondary rounded-lg px-3 py-1 text-xs text-muted-foreground text-center">
+                  jobsphere.net/{demos[activeDemo].id}
                 </div>
               </div>
               <div className="p-8 min-h-[360px] flex items-center justify-center">

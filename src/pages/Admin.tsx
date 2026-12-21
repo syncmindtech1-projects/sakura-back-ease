@@ -291,7 +291,7 @@ const SubmissionsPanel = ({ subs, onApprove, onReject, onDelete, onEdit }: any) 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 <p className="font-semibold truncate">{s.title}</p>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full uppercase font-bold ${s.status === "pending" ? "bg-yellow-100 text-yellow-800" : s.status === "approved" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>{s.status}</span>
+                <span className={`text-xs px-2 py-0.5 rounded-full uppercase font-bold ${s.status === "pending" ? "bg-yellow-100 text-yellow-800" : s.status === "approved" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>{s.status}</span>
               </div>
               <p className="text-xs text-muted-foreground">{s.company} · {s.location || "—"} · {s.contact_email}</p>
               <p className="text-xs text-muted-foreground mt-1">{s.job_type || "—"} · {s.category || "—"} · {s.salary || "Salary not stated"} · {fmt(s.created_at)}</p>
@@ -398,7 +398,7 @@ const AdsPanel = ({ ads, onEdit, onNew, onDelete }: any) => (
             <>
               <p className="font-semibold text-sm">{ad.title}</p>
               <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{ad.blurb}</p>
-              {ad.video_url && <p className="text-[11px] mt-2 text-primary truncate">{ad.video_url}</p>}
+              {ad.video_url && <p className="text-xs mt-2 text-primary truncate">{ad.video_url}</p>}
               <div className="flex gap-2 mt-3">
                 <button onClick={() => onEdit(ad)} className="text-xs px-3 py-2 rounded-lg border border-border inline-flex items-center gap-1"><Pencil size={12} /> Edit</button>
                 <button onClick={() => onDelete(ad.id)} className="text-xs px-3 py-2 rounded-lg border border-border text-red-600 inline-flex items-center gap-1"><Trash2 size={12} /> Remove</button>
@@ -418,7 +418,7 @@ const AdsPanel = ({ ads, onEdit, onNew, onDelete }: any) => (
 const fmt = (d: string) => (d ? new Date(d).toLocaleString() : "—");
 
 const RoleBadge = ({ role }: { role?: string }) => (
-  <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${role === "Job Provider" ? "bg-primary/10 text-primary" : "bg-secondary text-muted-foreground"}`}>
+  <span className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${role === "Job Provider" ? "bg-primary/10 text-primary" : "bg-secondary text-muted-foreground"}`}>
     {role || "Job Seeker"}
   </span>
 );
@@ -509,7 +509,7 @@ const LeadsPanel = ({ leads, onApprove, onReject }: any) => (
         <div key={l.id} className="p-4">
           <p className="font-semibold flex items-center gap-2">
             {l.advertiser_name} <span className="text-xs text-muted-foreground">· {l.contact_email}</span>
-            <span className={`text-[10px] px-2 py-0.5 rounded-full uppercase font-bold ${(l.status ?? "pending") === "pending" ? "bg-yellow-100 text-yellow-800" : l.status === "approved" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>{l.status ?? "pending"}</span>
+            <span className={`text-xs px-2 py-0.5 rounded-full uppercase font-bold ${(l.status ?? "pending") === "pending" ? "bg-yellow-100 text-yellow-800" : l.status === "approved" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}>{l.status ?? "pending"}</span>
           </p>
           <p className="text-xs text-muted-foreground">{l.company || "—"} · Budget: {l.budget || "—"} · Type: {l.ad_type || "—"}</p>
           {l.video_url && <p className="text-xs text-primary">{l.video_url}</p>}

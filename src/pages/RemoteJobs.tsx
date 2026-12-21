@@ -1,4 +1,6 @@
 import PageLayout from "@/components/PageLayout";
+import PageHero from "@/components/PageHero";
+import Highlight from "@/components/motion/Highlight";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
 import { MapPin, Clock, Briefcase, Bookmark, Globe, Wifi, ExternalLink } from "lucide-react";
@@ -15,35 +17,26 @@ const RemoteJobs = () => {
 
   return (
     <PageLayout>
-      <section className="bg-gradient-to-br from-[hsl(160,30%,95%)] to-[hsl(160,25%,95%)] py-10 md:py-14">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.div className="flex items-center gap-3 mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center">
-              <Globe size={24} className="text-accent" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-5xl font-bold font-display text-foreground">Remote Jobs</h1>
-              <p className="text-muted-foreground">Work from anywhere in the world</p>
-            </div>
-          </motion.div>
-
-          <div className="flex flex-wrap gap-4 mt-6">
-            {[
-              { icon: Wifi, label: "100% Remote", desc: "No office required" },
-              { icon: Globe, label: "Global Teams", desc: "Work across time zones" },
-              { icon: Briefcase, label: `${remoteJobs.length} Open Roles`, desc: "Updated hourly" },
-            ].map((item) => (
-              <div key={item.label} className="flex items-center gap-2 bg-card rounded-xl border border-border px-4 py-2.5">
-                <item.icon size={16} className="text-accent" />
-                <div>
-                  <span className="text-sm font-semibold text-foreground">{item.label}</span>
-                  <span className="text-xs text-muted-foreground ml-2">{item.desc}</span>
-                </div>
+      <PageHero
+        title={<>Remote <Highlight>Jobs</Highlight></>}
+        subtitle={<>Work from anywhere in the <Highlight>world</Highlight></>}
+      >
+        <div className="flex flex-wrap gap-3">
+          {[
+            { icon: Wifi, label: "100% Remote", desc: "No office required" },
+            { icon: Globe, label: "Global Teams", desc: "Work across time zones" },
+            { icon: Briefcase, label: `${remoteJobs.length} Open Roles`, desc: "Updated hourly" },
+          ].map((item) => (
+            <div key={item.label} className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5">
+              <item.icon size={16} className="text-primary" />
+              <div>
+                <span className="text-sm font-semibold text-foreground">{item.label}</span>
+                <span className="ml-2 text-xs text-muted-foreground">{item.desc}</span>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
@@ -54,7 +47,7 @@ const RemoteJobs = () => {
           ) : remoteJobs.length === 0 ? (
             <div className="text-center py-16">
               <Globe size={44} className="mx-auto mb-4 text-accent" />
-              <h3 className="text-lg font-semibold text-foreground mb-2">Remote roles coming up</h3>
+              <h2 className="text-lg font-semibold text-foreground mb-2">Remote roles coming up</h2>
               <p className="text-sm text-muted-foreground">We're curating new remote listings right now.</p>
               <Link to="/jobs" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">Browse all jobs →</Link>
             </div>
@@ -67,10 +60,10 @@ const RemoteJobs = () => {
                     <CompanyLogo name={job.company} size="md" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>
-                        {job.featured && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
+                        <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>
+                        {job.featured && <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
                       </div>
-                      <h3 className="text-base font-semibold text-foreground group-hover:text-accent transition-colors">{job.title}</h3>
+                      <h2 className="text-base font-semibold text-foreground group-hover:text-accent transition-colors">{job.title}</h2>
                       <p className="text-sm text-muted-foreground">{job.company}</p>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{job.description}</p>
                       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mt-2">
