@@ -92,7 +92,7 @@ const Hero = () => {
               <span className="text-xs font-medium uppercase tracking-wide text-foreground/70">Africa's free job platform</span>
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="mt-5 font-display text-[40px] md:text-[54px] lg:text-[58px] font-semibold leading-[1.06] tracking-tight text-foreground">
+            <motion.h1 variants={fadeUp} className="mt-5 font-display text-[43px] md:text-[57px] lg:text-[61px] font-semibold leading-[1.06] tracking-tight text-foreground">
               Discover verified jobs <Highlight><span className="text-highlight">across Africa.</span></Highlight>
             </motion.h1>
 

@@ -16,7 +16,7 @@ const JobCategories = () => {
       <div className="container mx-auto px-4 md:px-8">
         <motion.header variants={stagger(0.08)} {...inViewOnce} className="mb-8 md:mb-10 flex items-end justify-between gap-4">
           <div>
-            <motion.h2 variants={fadeUp} className="font-display text-2xl md:text-[32px] font-semibold tracking-tight text-foreground">
+            <motion.h2 variants={fadeUp} className="font-display text-2xl md:text-[35px] font-semibold tracking-tight text-foreground">
               Search by <Highlight>Category</Highlight>
             </motion.h2>
             <motion.p variants={fadeUp} className="mt-2 text-sm md:text-base text-muted-foreground">
