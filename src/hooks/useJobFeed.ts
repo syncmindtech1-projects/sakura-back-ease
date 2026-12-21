@@ -25,7 +25,15 @@ export interface FeedJob {
   logoUrl: string | null;
 }
 
-export const DEFAULT_COUNTRIES = ["Uganda", "Kenya", "Tanzania", "Rwanda", "South Sudan", "Ethiopia", "Ghana"];
+export const DEFAULT_COUNTRIES = [
+  "Uganda",
+  "Kenya",
+  "Tanzania",
+  "Rwanda",
+  "South Sudan",
+  "Ethiopia",
+  "Ghana",
+];
 
 export const stripHtml = (html?: string | null) =>
   (html || "")
@@ -147,7 +155,8 @@ export const useJobFeed = (opts: {
         (data ?? []).map((r: any) => ({
           id: r.id,
           title: decodeEntities(r.title),
-          employer: decodeEntities(clean(r.employer)) || `Employer via ${r.source}`,
+          employer:
+            decodeEntities(clean(r.employer)) || `Employer via ${r.source}`,
           location: decodeEntities(clean(r.location)) || r.country || "",
           country: r.country || "",
           description: decodeEntities(stripHtml(r.description)),
