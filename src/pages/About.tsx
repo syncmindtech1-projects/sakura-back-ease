@@ -28,7 +28,7 @@ const About = () => (
             { icon: Shield, title: "Trust & Safety", desc: "Verified employers. No scams. Data privacy first." },
             { icon: Heart, title: "Community First", desc: "Built by job seekers, for job seekers. Your feedback shapes our product." },
           ].map((item, i) => (
-            <motion.div key={item.title} className="bg-card rounded-2xl border border-border p-6 hover:shadow-card transition-shadow" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}>
+            <motion.div key={item.title} className="bg-card rounded-2xl border border-border p-6 hover:border-highlight hover:shadow-card transition-[border-color,box-shadow]" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}>
               <item.icon size={28} className="text-primary mb-3" />
               <h3 className="text-lg font-semibold font-display text-foreground mb-1">{item.title}</h3>
               <p className="text-sm text-muted-foreground">{item.desc}</p>

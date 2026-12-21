@@ -41,8 +41,8 @@ const JobCategories = () => {
                   to={`/categories/${cat.name.toLowerCase()}`}
                   className="group flex h-full flex-col items-center rounded-2xl bg-tint px-3 py-6 text-center transition-all duration-300 hover:bg-tint-strong hover:shadow-elevated"
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-card shadow-card transition-all duration-300 group-hover:scale-110 group-hover:bg-primary">
-                    <Icon size={24} className="text-primary transition-colors duration-300 group-hover:text-primary-foreground" />
+                  <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-card shadow-card transition-all duration-300 group-hover:scale-110 group-hover:bg-highlight">
+                    <Icon size={24} className="text-primary transition-colors duration-300 group-hover:text-highlight-foreground" />
                   </span>
                   <h3 className="mt-4 font-display text-sm md:text-[15px] font-semibold leading-snug text-foreground">{cat.name}</h3>
                   {loading ? (

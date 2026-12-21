@@ -17,12 +17,12 @@ interface MegaCard {
 }
 
 const megaCards: MegaCard[] = [
-  { title: "Browse All Jobs", keyword: "All", keywordColor: "#6366f1", desc: "Explore thousands of openings", href: "/jobs", image: megaBrowse },
-  { title: "Remote Jobs", keyword: "Remote", keywordColor: "#3B82F6", desc: "Work from anywhere", href: "/remote-jobs", image: megaRemote },
-  { title: "Part-time Jobs", keyword: "Part-time", keywordColor: "#F59E0B", desc: "Flexible hours", href: "/jobs?type=part-time", image: megaParttime },
-  { title: "Full-time Jobs", keyword: "Full-time", keywordColor: "#10B981", desc: "Stable careers", href: "/jobs?type=full-time", image: megaFulltime },
-  { title: "Internships", keyword: "Internships", keywordColor: "#8B5CF6", desc: "Start your career", href: "/jobs?type=internship", image: megaIntern },
-  { title: "Contract Jobs", keyword: "Contract", keywordColor: "#EC4899", desc: "Project-based roles", href: "/jobs?type=contract", image: megaContract },
+  { title: "Browse All Jobs", keyword: "All", keywordColor: "#102A4C", desc: "Explore thousands of openings", href: "/jobs", image: megaBrowse },
+  { title: "Remote Jobs", keyword: "Remote", keywordColor: "#102A4C", desc: "Work from anywhere", href: "/remote-jobs", image: megaRemote },
+  { title: "Part-time Jobs", keyword: "Part-time", keywordColor: "#102A4C", desc: "Flexible hours", href: "/jobs?type=part-time", image: megaParttime },
+  { title: "Full-time Jobs", keyword: "Full-time", keywordColor: "#102A4C", desc: "Stable careers", href: "/jobs?type=full-time", image: megaFulltime },
+  { title: "Internships", keyword: "Internships", keywordColor: "#102A4C", desc: "Start your career", href: "/jobs?type=internship", image: megaIntern },
+  { title: "Contract Jobs", keyword: "Contract", keywordColor: "#102A4C", desc: "Project-based roles", href: "/jobs?type=contract", image: megaContract },
 ];
 
 interface Props {

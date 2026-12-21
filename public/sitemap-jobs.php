@@ -19,15 +19,15 @@ if (!$url || !$key) {
 
 $site = 'https://www.jobsphere.net';
 $sources = [
-    ['table' => 'scraped_jobs', 'prefix' => 'sc-',     'date' => 'scraped_at'],
-    ['table' => 'posted_jobs',  'prefix' => 'posted-', 'date' => 'created_at'],
+    ['table' => 'jobs',         'prefix' => 'sc-',     'date' => 'first_seen_at', 'filter' => 'status=eq.active'],
+    ['table' => 'posted_jobs',  'prefix' => 'posted-', 'date' => 'created_at',    'filter' => 'is_published=eq.true'],
 ];
 $max = 45000;
 $page = 1000;
 $entries = [];
 
-function fetch_page($url, $key, $table, $date, $offset, $page) {
-    $q = "$url/rest/v1/$table?select=id,$date&is_published=eq.true&order=id.asc";
+function fetch_page($url, $key, $table, $date, $filter, $offset, $page) {
+    $q = "$url/rest/v1/$table?select=id,$date&$filter&order=id.asc";
     $ctx = stream_context_create(['http' => [
         'method' => 'GET', 'timeout' => 15,
         'header' => "apikey: $key\r\nAuthorization: Bearer $key\r\nRange-Unit: items\r\nRange: $offset-" . ($offset + $page - 1) . "\r\n",
@@ -40,7 +40,7 @@ function fetch_page($url, $key, $table, $date, $offset, $page) {
 
 foreach ($sources as $s) {
     for ($offset = 0; count($entries) < $max; $offset += $page) {
-        $rows = fetch_page($url, $key, $s['table'], $s['date'], $offset, $page);
+        $rows = fetch_page($url, $key, $s['table'], $s['date'], $s['filter'], $offset, $page);
         if ($rows === null) {
             http_response_code(502);
             header('Content-Type: text/plain; charset=utf-8');

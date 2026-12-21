@@ -7,10 +7,10 @@ const MAX_URLS = 45000; // sitemap limit is 50,000 URLs per file
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-async function fetchAll(base, key, table, prefix, dateCol) {
+async function fetchAll(base, key, table, prefix, dateCol, filter = "is_published=eq.true") {
   const out = [];
   for (let from = 0; out.length < MAX_URLS; from += PAGE) {
-    const url = `${base}/rest/v1/${table}?select=id,${dateCol}&is_published=eq.true&order=${dateCol}.desc.nullslast`;
+    const url = `${base}/rest/v1/${table}?select=id,${dateCol}&${filter}&order=${dateCol}.desc.nullslast`;
     const res = await fetch(url, {
       headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${from}-${from + PAGE - 1}` },
     });
@@ -31,7 +31,7 @@ export default async function handler(req, res) {
   }
   try {
     const [scraped, posted] = await Promise.all([
-      fetchAll(base, key, "scraped_jobs", "sc-", "scraped_at"),
+      fetchAll(base, key, "jobs", "sc-", "first_seen_at", "status=eq.active"),
       fetchAll(base, key, "posted_jobs", "posted-", "created_at"),
     ]);
     const urls = [...posted, ...scraped].slice(0, MAX_URLS);

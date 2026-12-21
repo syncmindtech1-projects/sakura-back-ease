@@ -127,7 +127,7 @@ const Header = () => {
 
 
       {/* Main header */}
-      <header className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ${scrolled ? "border-border bg-card/90 backdrop-blur-xl shadow-[0_10px_28px_-16px_hsl(var(--foreground)/0.35)]" : "border-transparent bg-tint shadow-none"}`}>
+      <header className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ${scrolled ? "border-border bg-card/90 backdrop-blur-xl shadow-[0_10px_28px_-16px_hsl(var(--foreground)/0.35)]" : "border-transparent bg-cream shadow-none"}`}>
         <div className={`container mx-auto flex items-center justify-between px-4 md:px-8 gap-4 transition-[padding] duration-300 ${scrolled ? "py-3" : "py-5"}`}>
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 shrink-0">

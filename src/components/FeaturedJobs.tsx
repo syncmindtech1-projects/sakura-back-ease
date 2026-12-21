@@ -53,14 +53,14 @@ const FeaturedJobs = () => {
               return (
                 <motion.li key={job.id} variants={popIn} className="transition-opacity duration-300 md:group-hover/grid:[&:not(:hover)]:opacity-60">
                   <TiltCard className="h-full rounded-xl">
-                  <article className="group relative flex h-full flex-col rounded-xl border border-border/70 bg-card p-4 transition-all duration-300 hover:border-primary/40 hover:shadow-elevated">
+                  <article className="group relative flex h-full flex-col rounded-xl border border-border/70 bg-card p-4 transition-all duration-300 hover:border-highlight hover:shadow-elevated">
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-tint text-primary">
                           <Icon size={13} />
                         </span>
                         <span className="truncate">{job.category}</span>
-                        {isFresh(job.postedAt) && <span className="shrink-0 rounded-md bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">New</span>}
+                        {isFresh(job.postedAt) && <span className="shrink-0 rounded-md bg-highlight px-1.5 py-0.5 text-xs font-semibold text-highlight-foreground">New</span>}
                       </span>
                       <button
                         type="button"

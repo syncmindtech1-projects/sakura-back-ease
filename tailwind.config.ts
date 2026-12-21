@@ -20,6 +20,11 @@ export default {
         serif: ["Inter", "system-ui", "sans-serif"],
       },
       fontSize: {
+        // Body text sizes bumped ~1px so copy is easier to read; headings (2xl and up) are unchanged.
+        xs: ["0.8125rem", { lineHeight: "1.15rem" }],
+        sm: ["0.9375rem", { lineHeight: "1.4rem" }],
+        base: ["1.0625rem", { lineHeight: "1.65rem" }],
+        lg: ["1.1875rem", { lineHeight: "1.8rem" }],
         "display": ["3rem", { lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500" }],
       },
       colors: {

@@ -8,7 +8,7 @@ interface PremiumBannerProps {
   onLogout: () => void;
 }
 
-// Premium, luxurious dark-green announcement banner (72px).
+// Premium, luxurious deep-navy announcement banner (72px).
 // Banner is non-sticky: scrolls away on scroll-down, reappears on scroll-up
 // while the main navbar (in Header.tsx) remains sticky at top:0.
 const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBannerProps) => {
@@ -21,7 +21,7 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
         paddingTop: 6,
         paddingBottom: 6,
         background:
-          "linear-gradient(90deg, #062C1D 0%, #0A3B29 50%, #062C1D 100%)",
+          "linear-gradient(90deg, #071D38 0%, #102A4C 50%, #071D38 100%)",
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         boxShadow: "0 8px 30px rgba(0,0,0,0.18)",
       }}
@@ -33,7 +33,7 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 500px 120px at 50% 50%, rgba(127,227,138,0.10) 0%, transparent 70%)",
+            "radial-gradient(ellipse 500px 120px at 50% 50%, rgba(255,149,0,0.10) 0%, transparent 70%)",
         }}
       />
       {/* Subtle noise texture */}
@@ -69,7 +69,7 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
               color: "#fff",
             }}
           >
-            Real jobs. <span style={{ color: "#7FE38A" }}>Real futures.</span>
+            Real jobs. <span style={{ color: "#FF9500" }}>Real futures.</span>
           </p>
         </div>
 
@@ -80,8 +80,8 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
           <span
             className="inline-flex items-center gap-2 rounded-full"
             style={{
-              background: "rgba(76,175,80,0.14)",
-              border: "1px solid rgba(127,255,150,0.18)",
+              background: "rgba(255,149,0,0.14)",
+              border: "1px solid rgba(255,149,0,0.18)",
               padding: "5px 14px",
             }}
           >
@@ -89,7 +89,7 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
               className="inline-block"
               style={{
                 width: 6, height: 6,
-                background: "#8CE99A",
+                background: "#FF9500",
                 transform: "rotate(45deg)",
                 borderRadius: 1,
               }}
@@ -112,7 +112,7 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
               letterSpacing: "-0.01em",
             }}
           >
-            Find real jobs. <span style={{ color: "#7FE38A" }}>{newJobsCount} new today.</span>
+            Find real jobs. <span style={{ color: "#FF9500" }}>{newJobsCount} new today.</span>
           </p>
         </div>
 
@@ -202,9 +202,9 @@ const Feature = ({ icon, heading, subtitle }: { icon: React.ReactNode; heading: 
       className="inline-flex items-center justify-center rounded-full"
       style={{
         width: 30, height: 30,
-        border: "1px solid rgba(127,255,150,0.35)",
-        background: "rgba(127,255,150,0.06)",
-        color: "#8CE99A",
+        border: "1px solid rgba(255,149,0,0.35)",
+        background: "rgba(255,149,0,0.06)",
+        color: "#FF9500",
       }}
     >
       {icon}

@@ -24,7 +24,7 @@ const defaults: VideoAd[] = [
     cta: "Learn more",
     link: "#",
     thumbnail: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=640&h=360&fit=crop",
-    gradient: "from-[#062C1D] to-[#0A3B29]",
+    gradient: "from-[#071D38] to-[#102A4C]",
   },
   {
     id: "v2",
@@ -33,7 +33,7 @@ const defaults: VideoAd[] = [
     cta: "Start now",
     link: "#",
     thumbnail: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=640&h=360&fit=crop",
-    gradient: "from-[#0A3B29] to-[#062C1D]",
+    gradient: "from-[#102A4C] to-[#071D38]",
   },
 ];
 

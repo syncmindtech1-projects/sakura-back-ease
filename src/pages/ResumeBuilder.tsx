@@ -10,8 +10,8 @@ interface Experience { role: string; company: string; period: string; details: s
 interface Education { degree: string; school: string; period: string; }
 
 const templates = [
-  { name: "Professional", accent: "#0F5132" },
-  { name: "Modern", accent: "#B8860B" },
+  { name: "Professional", accent: "#102A4C" },
+  { name: "Modern", accent: "#C25E00" },
   { name: "Minimal", accent: "#111827" },
   { name: "Technical", accent: "#1E3A8A" },
 ];

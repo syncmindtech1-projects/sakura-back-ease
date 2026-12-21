@@ -1,12 +1,10 @@
 import PageLayout from "@/components/PageLayout";
 import { Helmet } from "react-helmet-async";
 import { useParams, Link } from "react-router-dom";
-import { useLiveJobs, buildApplyLink, isEmailApply, scrapedToJob } from "@/hooks/useLiveJobs";
-import type { Job } from "@/lib/jobData";
+import { useLiveJobs, buildApplyLink, isEmailApply } from "@/hooks/useLiveJobs";
 import { motion } from "framer-motion";
-import { MapPin, Clock, Briefcase, Bookmark, ArrowLeft, Share2, Building2, DollarSign, Tag, ExternalLink, Check, SearchX } from "lucide-react";
+import { MapPin, Clock, Briefcase, Bookmark, ArrowLeft, Share2, Building2, DollarSign, Tag, ExternalLink, Loader2, Check, SearchX } from "lucide-react";
 import CompanyLogo from "@/components/CompanyLogo";
-import EmptyState from "@/components/EmptyState";
 import RichJobDescription from "@/components/RichJobDescription";
 import AdsBanner from "@/components/AdsBanner";
 import { useSavedJobs } from "@/contexts/SavedJobsContext";
@@ -34,27 +32,12 @@ const JobDetail = () => {
   const id = rawId ?? "";
   const isPosted = id.startsWith("posted-");
   const { jobs: liveJobs, loading: jobsLoading } = useLiveJobs();
-  const isScraped = id.startsWith("sc-");
-  const cachedJob = liveJobs.find((j) => j.id === id);
+  const staticJob = liveJobs.find((j) => j.id === id);
   const { toggleSave, isSaved } = useSavedJobs();
   const { toast } = useToast();
 
   const [postedJob, setPostedJob] = useState<PostedJob | null>(null);
   const [loading, setLoading] = useState(isPosted);
-  // The shared feed only holds the newest rows, so older scraped jobs are fetched by id.
-  const [fetchedJob, setFetchedJob] = useState<Job | null>(null);
-  const [fetchedFor, setFetchedFor] = useState<string | null>(null);
-  const staticJob = cachedJob ?? (fetchedJob?.id === id ? fetchedJob : undefined);
-  const fetching = isScraped && !cachedJob && !jobsLoading && fetchedFor !== id;
-
-  useEffect(() => {
-    if (!isScraped || jobsLoading || cachedJob) return;
-    let cancelled = false;
-    const done = () => { if (!cancelled) setFetchedFor(id); };
-    supabase.from("scraped_jobs").select("*").eq("id", id.replace(/^sc-/, "")).not("apply_url", "is", null).maybeSingle()
-      .then(({ data }) => { if (!cancelled) setFetchedJob(data ? scrapedToJob(data) : null); done(); }, done);
-    return () => { cancelled = true; };
-  }, [id, isScraped, jobsLoading, cachedJob]);
 
   useEffect(() => {
     if (!isPosted) return;
@@ -96,32 +79,19 @@ const JobDetail = () => {
 
   const handleSave = () => {
     if (!job) return;
-    toggleSave(job.id, job.title);
+    toggleSave(job.id);
+    toast({
+      title: isSaved(job.id) ? "Job removed" : "Job saved!",
+      description: isSaved(job.id) ? "Removed from your saved jobs" : "Added to your saved jobs",
+    });
   };
 
-  if (loading || fetching || (!staticJob && jobsLoading)) {
+  if (loading || (!staticJob && jobsLoading)) {
     return (
       <PageLayout>
-        <section className="bg-tint border-b border-border/60 py-8 md:py-12" aria-busy="true" aria-label="Loading job">
-          <div className="container mx-auto flex animate-pulse gap-6 px-4 md:px-8">
-            <div className="h-16 w-16 shrink-0 rounded-2xl bg-tint-strong" />
-            <div className="flex-1 space-y-3">
-              <div className="h-8 w-2/3 rounded bg-tint-strong" />
-              <div className="h-4 w-1/3 rounded bg-tint-strong" />
-              <div className="h-4 w-1/2 rounded bg-tint-strong" />
-            </div>
-          </div>
-        </section>
-        <section className="py-8 md:py-12">
-          <div className="container mx-auto flex flex-col gap-8 px-4 md:px-8 lg:flex-row">
-            <div className="flex-1 animate-pulse space-y-4">
-              <div className="h-52 rounded-2xl bg-cream" />
-              <div className="h-32 rounded-2xl bg-tint" />
-              <div className="h-24 rounded-2xl bg-cream" />
-            </div>
-            <div className="h-56 animate-pulse rounded-2xl bg-tint lg:w-72" />
-          </div>
-        </section>
+        <div className="container mx-auto px-4 py-20 text-center text-muted-foreground">
+          <Loader2 className="animate-spin inline mr-2" size={18} /> Loading job…
+        </div>
       </PageLayout>
     );
   }
@@ -129,13 +99,11 @@ const JobDetail = () => {
   if (!job) {
     return (
       <PageLayout>
-        <div className="container mx-auto px-4 py-16 md:py-24">
-          <EmptyState
-            icon={SearchX}
-            title="Job not found"
-            description="This listing may have been removed or has expired."
-            action={<Link to="/jobs" className="press rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Browse all jobs</Link>}
-          />
+        <div className="container mx-auto px-4 py-20 text-center">
+          <SearchX size={52} className="mx-auto mb-4 text-primary" />
+          <h1 className="text-2xl font-bold text-foreground mb-2">Job Not Found</h1>
+          <p className="text-muted-foreground mb-6">This job listing may have been removed or expired.</p>
+          <Link to="/jobs" className="text-sm font-semibold text-primary hover:underline">← Back to all jobs</Link>
         </div>
       </PageLayout>
     );
@@ -156,9 +124,7 @@ const JobDetail = () => {
   const shareDescription =
     plainDescription ||
     `${job.company} is hiring a ${job.title} in ${job.location}. Apply free on JobSphere.`;
-  const shareImage = "https://www.jobsphere.net/og-job.jpg";
-  const postedAtIso = (job as { postedAt?: string }).postedAt;
-  const employmentTypes: Record<string, string> = { "Full-time": "FULL_TIME", "Part-time": "PART_TIME", Contract: "CONTRACTOR", Freelance: "CONTRACTOR", Internship: "INTERN" };
+  const shareImage = "https://jobsphere.net/og-job.jpg";
 
   return (
     <PageLayout>
@@ -183,21 +149,19 @@ const JobDetail = () => {
             "@context": "https://schema.org",
             "@type": "JobPosting",
             title: job.title,
-            description: (job.description || shareDescription).replace(/[#*_`]/g, "").slice(0, 5000),
-            ...(postedAtIso ? { datePosted: new Date(postedAtIso).toISOString().slice(0, 10) } : {}),
+            description: shareDescription,
             hiringOrganization: { "@type": "Organization", name: job.company },
             jobLocation: {
               "@type": "Place",
               address: { "@type": "PostalAddress", addressLocality: job.location },
             },
-            employmentType: employmentTypes[job.type] ?? "OTHER",
-            ...(job.remote ? { jobLocationType: "TELECOMMUTE" } : {}),
+            employmentType: job.type,
             directApply: false,
             url: shareUrl,
           })}
         </script>
       </Helmet>
-      <section className="bg-tint border-b border-border/60 py-8 md:py-12">
+      <section className="bg-gradient-to-br from-[hsl(var(--primary)/0.05)] via-background to-[hsl(var(--accent)/0.05)] py-8 md:py-12">
         <div className="container mx-auto px-4 md:px-8">
           <Link to="/jobs" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors">
             <ArrowLeft size={16} /> Back to jobs
@@ -206,9 +170,9 @@ const JobDetail = () => {
             <CompanyLogo name={job.company} size="lg" />
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                {job.remote && <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>}
-                {job.urgent && <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md gradient-warm text-highlight-foreground">Urgent</span>}
-                {job.featured && <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
+                {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>}
+                {job.urgent && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-warm text-highlight-foreground">Urgent</span>}
+                {job.featured && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
               </div>
               <h1 className="text-2xl md:text-4xl font-bold font-display text-foreground mb-1">{job.title}</h1>
               <p className="text-lg text-muted-foreground">{job.company}</p>
@@ -221,14 +185,14 @@ const JobDetail = () => {
             </div>
             <div className="flex flex-row md:flex-col gap-3 shrink-0">
               {job.applyUrl && (
-                <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="press inline-flex items-center gap-2 gradient-primary text-primary-foreground font-semibold text-sm px-4 py-3 rounded-xl hover:opacity-90">
-                  <ExternalLink size={16} /> {isEmailApply(job.applyUrl) ? "Apply by Email" : <>Apply Now<span className="sr-only"> (opens in a new tab)</span></>}
+                <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 gradient-primary text-primary-foreground font-semibold text-sm px-4 py-3 rounded-xl hover:opacity-90 transition-opacity">
+                  <ExternalLink size={16} /> {isEmailApply(job.applyUrl) ? "Apply by Email" : "Apply Now"}
                 </a>
               )}
-              <button onClick={handleSave} aria-pressed={isSaved(job.id)} className={`press inline-flex items-center gap-2 font-medium text-sm px-4 py-3 rounded-xl ${isSaved(job.id) ? 'bg-primary/10 text-primary' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'}`}>
-                <Bookmark key={String(isSaved(job.id))} size={16} className={isSaved(job.id) ? 'fill-primary animate-pop' : ''} /> {isSaved(job.id) ? 'Saved' : 'Save Job'}
+              <button onClick={handleSave} className={`inline-flex items-center gap-2 font-medium text-sm px-4 py-3 rounded-xl transition-colors ${isSaved(job.id) ? 'bg-primary/10 text-primary' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'}`}>
+                <Bookmark size={16} className={isSaved(job.id) ? 'fill-primary' : ''} /> {isSaved(job.id) ? 'Saved' : 'Save Job'}
               </button>
-              <button onClick={handleShare} className="press inline-flex items-center gap-2 bg-secondary text-secondary-foreground font-medium text-sm px-4 py-3 rounded-xl hover:bg-secondary/80">
+              <button onClick={handleShare} className="inline-flex items-center gap-2 bg-secondary text-secondary-foreground font-medium text-sm px-4 py-3 rounded-xl hover:bg-secondary/80 transition-colors">
                 <Share2 size={16} /> Share
               </button>
             </div>
@@ -287,11 +251,11 @@ const JobDetail = () => {
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   {job.applyUrl && (
                     <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 gradient-primary text-primary-foreground font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-opacity">
-                      <ExternalLink size={16} /> {isEmailApply(job.applyUrl) ? "Apply by Email" : <>Apply Now<span className="sr-only"> (opens in a new tab)</span></>}
+                      <ExternalLink size={16} /> {isEmailApply(job.applyUrl) ? "Apply by Email" : "Apply Now"}
                     </a>
                   )}
                   <button onClick={handleSave} className={`inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl transition-colors ${isSaved(job.id) ? 'bg-primary/10 text-primary' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'}`}>
-                    <Bookmark key={String(isSaved(job.id))} size={16} className={isSaved(job.id) ? 'fill-primary animate-pop' : ''} /> {isSaved(job.id) ? 'Saved' : 'Save Job'}
+                    <Bookmark size={16} className={isSaved(job.id) ? 'fill-primary' : ''} /> {isSaved(job.id) ? 'Saved' : 'Save Job'}
                   </button>
                   <Link to="/jobs" className="inline-flex items-center gap-2 bg-secondary text-secondary-foreground font-semibold px-6 py-3 rounded-xl hover:bg-secondary/80 transition-colors">
                     Browse More Jobs
@@ -335,20 +299,6 @@ const JobDetail = () => {
           </div>
         </div>
       </section>
-
-      {job.applyUrl && (
-        <>
-          <div className="h-20 lg:hidden" aria-hidden />
-          <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-border bg-card/95 p-3 pr-20 backdrop-blur lg:hidden">
-            <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" className="press inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
-              <ExternalLink size={16} /> {isEmailApply(job.applyUrl) ? "Apply by Email" : <>Apply Now<span className="sr-only"> (opens in a new tab)</span></>}
-            </a>
-            <button onClick={handleSave} aria-pressed={isSaved(job.id)} aria-label={isSaved(job.id) ? "Remove from saved jobs" : "Save job"} className={`press rounded-full border border-border p-3 ${isSaved(job.id) ? "bg-tint text-primary" : "text-muted-foreground"}`}>
-              <Bookmark key={String(isSaved(job.id))} size={18} className={isSaved(job.id) ? "fill-primary animate-pop" : ""} />
-            </button>
-          </div>
-        </>
-      )}
     </PageLayout>
   );
 };
