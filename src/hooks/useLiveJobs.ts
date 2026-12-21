@@ -109,7 +109,8 @@ const fetchJobs = async (): Promise<Job[]> => {
       return {
         id: `sc-${s.id}`,
         title,
-        company: decodeEntities(clean(s.employer)) || `Employer via ${s.source}`,
+        company:
+          decodeEntities(clean(s.employer)) || `Employer via ${s.source}`,
         location,
         type: normaliseType(s.type),
         category,
