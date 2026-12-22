@@ -11,7 +11,7 @@ const Highlight = ({ children, className = "" }: { children: ReactNode; classNam
     <span className="relative z-10">{children}</span>
     <motion.span
       aria-hidden
-      className="absolute inset-x-0 bottom-[0.04em] z-0 h-[0.3em] origin-left rounded-full bg-primary/25"
+      className="absolute inset-x-0 bottom-[0.04em] z-0 h-[0.3em] origin-left rounded-full bg-highlight/25"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, margin: "0px 0px -15% 0px" }}

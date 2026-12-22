@@ -30,9 +30,9 @@ const imageMap: Record<string, string> = {
 };
 
 const colorMap: Record<string, string> = {
-  Technology: "#6366f1", Healthcare: "#10B981", Construction: "#F59E0B", Finance: "#8B5CF6",
-  Education: "#EC4899", Manufacturing: "#3B82F6", Marketing: "#F97316", Hospitality: "#14B8A6",
-  Transportation: "#0EA5E9", Retail: "#EF4444", Engineering: "#22C55E", Legal: "#A855F7",
+  Technology: "#102A4C", Healthcare: "#102A4C", Construction: "#102A4C", Finance: "#102A4C",
+  Education: "#102A4C", Manufacturing: "#102A4C", Marketing: "#102A4C", Hospitality: "#102A4C",
+  Transportation: "#102A4C", Retail: "#102A4C", Engineering: "#102A4C", Legal: "#102A4C",
 };
 
 interface Props { onClose: () => void; }
@@ -44,7 +44,7 @@ const MegaMenuCategories = ({ onClose }: Props) => {
     count: `${c.count}`,
     href: `/categories/${c.name.toLowerCase()}`,
     image: imageMap[c.name] || catTech,
-    color: colorMap[c.name] || "#6366f1",
+    color: colorMap[c.name] || "#102A4C",
   }));
 
   return (

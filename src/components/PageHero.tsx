@@ -27,7 +27,7 @@ const PageHero = ({ title, subtitle, eyebrow, children, className = "" }: PageHe
             {eyebrow}
           </motion.div>
         )}
-        <motion.h1 variants={fadeUp} className="font-display text-3xl md:text-[42px] font-semibold leading-[1.1] tracking-tight text-foreground">
+        <motion.h1 variants={fadeUp} className="font-display text-3xl md:text-[45px] font-semibold leading-[1.1] tracking-tight text-foreground">
           {title}
         </motion.h1>
         {subtitle && (
