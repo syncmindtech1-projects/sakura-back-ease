@@ -14,6 +14,9 @@ const popularSearches = ["Software Engineer", "Nurse", "Driver", "Accountant", "
 
 const Hero = () => {
   const { totalJobs, countries } = useLiveJobStats();
+  // Show "6+" once we cover six or more countries, so the figure stays true as coverage grows.
+  const countryValue = Math.min(countries, 6);
+  const countrySuffix = countries >= 6 ? "+" : "";
   const { jobs, loading } = useLiveJobs();
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("");
@@ -48,11 +51,11 @@ const Hero = () => {
   const stats = useMemo(
     () => [
       { icon: Briefcase, label: "Live jobs", value: jobs.length, suffix: "+", fixed: false },
-      { icon: Users, label: "Countries covered", value: countries, suffix: "", fixed: true },
+      { icon: Users, label: "Countries covered", value: countryValue, suffix: countrySuffix, fixed: true },
       { icon: LayoutGrid, label: "Industries hiring", value: new Set(jobs.map((j) => j.category)).size, suffix: "+", fixed: false },
       { icon: BadgeCheck, label: "Free for job seekers", value: 100, suffix: "%", fixed: true },
     ],
-    [jobs, countries],
+    [jobs, countryValue, countrySuffix],
   );
 
   return (
@@ -97,7 +100,7 @@ const Hero = () => {
             </motion.h1>
 
             <motion.p variants={fadeUp} className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-muted-foreground">
-              JobSphere is a free index of {totalJobs.toLocaleString()}+ open roles across {countries} countries — Uganda, Kenya,
+              JobSphere is a free index of {totalJobs.toLocaleString()}+ open roles across {countryValue}{countrySuffix} countries — Uganda, Kenya,
               Tanzania, Rwanda, South Sudan, Ethiopia and Ghana — plus remote roles worldwide. No paywalls, no noise.
             </motion.p>
 

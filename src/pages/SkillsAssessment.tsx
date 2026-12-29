@@ -32,7 +32,7 @@ const assessments: Assessment[] = [
     ],
   },
   {
-    title: "Digital Marketing", duration: "4 min", level: "All levels", category: "Marketing", color: "bg-highlight/10 text-highlight",
+    title: "Digital Marketing", duration: "4 min", level: "All levels", category: "Marketing", color: "bg-primary text-highlight",
     questions: [
       { q: "What does SEO stand for?", options: ["Search Engine Optimization", "Social Engagement Online", "Site Editing Order", "Sales Enablement Ops"], answer: 0 },
       { q: "CTR measures…", options: ["Cost per install", "Click-through rate", "Content transfer rate", "Conversion time ratio"], answer: 1 },
@@ -42,7 +42,7 @@ const assessments: Assessment[] = [
     ],
   },
   {
-    title: "Data Analysis (SQL & Excel)", duration: "5 min", level: "Intermediate", category: "Technology", color: "bg-accent/10 text-accent",
+    title: "Data Analysis (SQL & Excel)", duration: "5 min", level: "Intermediate", category: "Technology", color: "bg-primary text-highlight",
     questions: [
       { q: "In Excel, which function looks up a value in a table?", options: ["SUMIF", "VLOOKUP", "TRIM", "IFERROR"], answer: 1 },
       { q: "SQL: which clause filters rows?", options: ["ORDER BY", "GROUP BY", "WHERE", "HAVING"], answer: 2 },
@@ -62,7 +62,7 @@ const assessments: Assessment[] = [
     ],
   },
   {
-    title: "UI / UX Design", duration: "4 min", level: "Intermediate", category: "Design", color: "bg-highlight/10 text-highlight",
+    title: "UI / UX Design", duration: "4 min", level: "Intermediate", category: "Design", color: "bg-primary text-highlight",
     questions: [
       { q: "A wireframe is…", options: ["A high-fidelity mockup", "A low-fidelity structural sketch", "A CSS framework", "A prototyping tool"], answer: 1 },
       { q: "Which principle keeps interfaces consistent?", options: ["Contrast", "Consistency", "Chaos", "Compression"], answer: 1 },
@@ -72,7 +72,7 @@ const assessments: Assessment[] = [
     ],
   },
   {
-    title: "Accounting & Bookkeeping", duration: "4 min", level: "All levels", category: "Finance", color: "bg-accent/10 text-accent",
+    title: "Accounting & Bookkeeping", duration: "4 min", level: "All levels", category: "Finance", color: "bg-primary text-highlight",
     questions: [
       { q: "Assets = Liabilities + ?", options: ["Revenue", "Equity", "Expenses", "Cash"], answer: 1 },
       { q: "Which is a current asset?", options: ["Building", "Inventory", "Loan payable", "Trademark"], answer: 1 },
@@ -92,7 +92,7 @@ const assessments: Assessment[] = [
     ],
   },
   {
-    title: "Electrical & Wiring", duration: "4 min", level: "Intermediate", category: "Trades", color: "bg-highlight/10 text-highlight",
+    title: "Electrical & Wiring", duration: "4 min", level: "Intermediate", category: "Trades", color: "bg-primary text-highlight",
     questions: [
       { q: "Ohm's law: V = ?", options: ["I × R", "I / R", "R / I", "P × I"], answer: 0 },
       { q: "A circuit breaker protects against…", options: ["Rust", "Overload / short circuit", "UV rays", "Voltage drop only"], answer: 1 },

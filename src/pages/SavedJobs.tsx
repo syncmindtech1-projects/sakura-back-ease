@@ -19,13 +19,13 @@ const SavedJobs = () => {
     if (postedIds.length === 0) { setPostedSaved([]); return; }
     supabase.from("posted_jobs").select("*").in("id", postedIds).then(({ data }) => {
       if (!data) return;
-      setPostedSaved(data.map((p: any) => ({
+      setPostedSaved(data.map((p) => ({
         id: `posted-${p.id}`,
         title: p.title,
         company: p.company,
         location: p.location ?? "—",
         salary: p.salary ?? "Not disclosed",
-        type: p.job_type ?? "Full-time",
+        type: (p.job_type ?? "Full-time") as Job["type"],
         posted: new Date(p.created_at).toLocaleDateString(),
         category: p.category ?? "General",
         description: p.description,
@@ -76,8 +76,8 @@ const SavedJobs = () => {
                       <CompanyLogo name={job.company} size="md" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
-                          {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>}
-                          {job.urgent && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-warm text-highlight-foreground">Urgent</span>}
+                          {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-primary text-highlight">Remote</span>}
+                          {job.urgent && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-primary text-highlight">Urgent</span>}
                           {job.featured && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
                         </div>
                         <h2 className="text-base font-semibold text-foreground hover:text-primary transition-colors">{job.title}</h2>

@@ -9,7 +9,7 @@ import featApply from "@/assets/feat-apply.jpg";
 const features = [
   { image: featGlobe, title: "All Industries", desc: "Professional, skilled trades, freelance — every job type in one place" },
   { image: featRealtime, title: "Real-time Updates", desc: "Jobs scraped and curated from thousands of sources, updated hourly" },
-  { image: featVerified, title: "Verified Employers", desc: "Every company is verified to protect you from scams" },
+  { image: featVerified, title: "Click and Apply", desc: "Open a job and apply straight on the employer’s own page" },
   { image: featSalary, title: "Salary Insights", desc: "Compare salaries across roles, locations, and experience levels" },
   { image: featCommunity, title: "Community Driven", desc: "Read real reviews and insights from employees" },
   { image: featApply, title: "One-Click Apply", desc: "Save your profile once and apply to jobs instantly" },

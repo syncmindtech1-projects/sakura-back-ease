@@ -5,6 +5,7 @@ import { decodeEntities } from "@/lib/decodeEntities";
 import {
   setLiveJobsCache,
   inferCategory,
+  TENDER_RE,
   jobCategories,
   getJobCategoriesWithCounts,
 } from "@/lib/jobData";
@@ -59,6 +60,23 @@ const normaliseType = (t?: string | null): Job["type"] => {
 };
 
 /** The database stores "Not Specified" / "Not Disclosed" as defaults; treat them as empty. */
+/** Columns read from the public jobs table. */
+type JobRow = {
+  id: string;
+  title: string;
+  employer?: string | null;
+  location?: string | null;
+  country?: string | null;
+  industry_sector?: string | null;
+  type?: string | null;
+  amount?: string | null;
+  description?: string | null;
+  url_link?: string | null;
+  source?: string | null;
+  posted_at?: string | null;
+  first_seen_at?: string | null;
+};
+
 const clean = (v?: string | null) => {
   const s = (v ?? "").trim();
   return !s || /^not (specified|disclosed)$/i.test(s) ? "" : s;
@@ -70,6 +88,7 @@ const resolveCategory = (
   title: string,
   description?: string | null,
 ) => {
+  if (TENDER_RE.test(`${title} ${sector}`)) return "Tenders";
   const known = jobCategories.find(
     (c) => c.name.toLowerCase() === sector.toLowerCase(),
   );
@@ -92,9 +111,9 @@ const fetchJobs = async (): Promise<Job[]> => {
     .order("first_seen_at", { ascending: false })
     .limit(1000);
 
-  const all: Job[] = (data ?? [])
-    .filter((s: any) => !!s.url_link)
-    .map((s: any) => {
+  const all: Job[] = ((data ?? []) as unknown as JobRow[])
+    .filter((s) => !!s.url_link)
+    .map((s) => {
       const title = decodeEntities(s.title as string);
       const country = clean(s.country) || "East Africa";
       const location = decodeEntities(clean(s.location)) || country;

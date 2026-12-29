@@ -1,7 +1,7 @@
 import PageLayout from "@/components/PageLayout";
 import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Clock, MessageSquare, Send } from "lucide-react";
+import { Mail, Phone, Clock, MessageSquare, Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,8 +22,8 @@ const Contact = () => {
       body: { form_type: "contact", ...formData },
     });
     setSending(false);
-    if (error || (data as any)?.error) {
-      toast({ title: "Could not send", description: (data as any)?.error || error?.message, variant: "destructive" });
+    if (error || (data as { error?: string } | null)?.error) {
+      toast({ title: "Could not send", description: (data as { error?: string } | null)?.error || error?.message, variant: "destructive" });
       return;
     }
     toast({ title: "Message sent!", description: "Our team will get back to you within 24 hours." });
@@ -49,7 +49,6 @@ const Contact = () => {
               {[
                 { icon: Mail, label: "Email", value: "syncmindtech1@gmail.com", desc: "We respond within 24 hours" },
                 { icon: Phone, label: "Phone", value: "0757330656", desc: "Mon–Fri 9am–6pm EAT" },
-                { icon: MapPin, label: "Office", value: "Kagoma, Kampala, Uganda", desc: "Open for in-person meetings" },
                 { icon: Clock, label: "Hours", value: "Monday – Friday", desc: "9:00 AM – 6:00 PM EAT" },
               ].map((c) => (
                 <motion.div key={c.label} className="bg-card rounded-2xl border border-border p-5" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>

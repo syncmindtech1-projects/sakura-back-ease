@@ -45,6 +45,9 @@ const CATEGORY_KEYWORDS: [string, RegExp][] = [
 ];
 
 /** Best-effort category classification for listings scraped without metadata. */
+/** Tender / procurement notices rather than employment vacancies. */
+export const TENDER_RE = /\b(tenders?|rfps?|rfqs?|eoi|request for (proposals?|quotations?|bids?|expressions? of interest)|expressions? of interest|invitation (to|for) (bid|tender)s?|bid notice|pre-?qualification)\b/i;
+
 export const inferCategory = (text: string): string => {
   for (const [name, re] of CATEGORY_KEYWORDS) if (re.test(text)) return name;
   return "General";
@@ -63,6 +66,7 @@ export const jobCategories = [
   { name: "Hospitality", icon: "🏨", color: "highlight", description: "Hotels, restaurants, tourism and guest services.", roles: ["Chef", "Front Office", "Tour Guide", "Hotel Manager"] },
   { name: "Retail", icon: "🛒", color: "primary", description: "Sales, merchandising and store operations roles.", roles: ["Sales Associate", "Store Manager", "Cashier", "Merchandiser"] },
   { name: "Engineering", icon: "⚙️", color: "accent", description: "Mechanical, electrical and civil engineering openings.", roles: ["Mechanical Engineer", "Electrical Engineer", "Civil Engineer", "Maintenance"] },
+  { name: "Tenders", icon: "📄", color: "primary", description: "Procurement notices, requests for proposals and bids from organisations across Africa.", roles: ["Request for Proposals", "Invitation to Bid", "Expression of Interest", "Request for Quotation"] },
   { name: "Legal", icon: "⚖️", color: "highlight", description: "Advocacy, compliance and corporate legal positions.", roles: ["Advocate", "Legal Officer", "Paralegal", "Compliance"] },
 ];
 

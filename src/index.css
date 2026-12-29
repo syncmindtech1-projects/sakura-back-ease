@@ -27,6 +27,9 @@
 
     --accent: 35 100% 50%;
     --accent-foreground: 213 78% 12%;
+    /* Same brand orange everywhere (kept as tokens so it can be tuned in one place) */
+    --accent-ink: 35 100% 50%;
+    --accent-strong: 35 100% 50%;
 
     --success: 214 55% 36%;
     --success-foreground: 0 0% 100%;
@@ -76,6 +79,8 @@
     --muted-foreground: 213 20% 68%;
     --accent: 35 100% 50%;
     --accent-foreground: 213 78% 10%;
+    --accent-ink: 35 100% 50%;
+    --accent-strong: 35 100% 50%;
     --destructive: 4 55% 50%;
     --destructive-foreground: 40 15% 92%;
     --border: 214 45% 21%;

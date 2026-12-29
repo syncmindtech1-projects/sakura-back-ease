@@ -70,7 +70,7 @@ const JobDetail = () => {
   const handleShare = async () => {
     const url = window.location.href;
     if (navigator.share) {
-      try { await navigator.share({ title: job?.title, text: `${job?.title} at ${job?.company} — on JobSphere`, url }); } catch {}
+      try { await navigator.share({ title: job?.title, text: `${job?.title} at ${job?.company} — on JobSphere`, url }); } catch { /* share cancelled */ }
     } else {
       await navigator.clipboard.writeText(url);
       toast({ title: "Link copied!", description: "Job link copied to clipboard" });
@@ -170,8 +170,8 @@ const JobDetail = () => {
             <CompanyLogo name={job.company} size="lg" />
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>}
-                {job.urgent && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-warm text-highlight-foreground">Urgent</span>}
+                {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-primary text-highlight">Remote</span>}
+                {job.urgent && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-primary text-highlight">Urgent</span>}
                 {job.featured && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
               </div>
               <h1 className="text-2xl md:text-4xl font-bold font-display text-foreground mb-1">{job.title}</h1>

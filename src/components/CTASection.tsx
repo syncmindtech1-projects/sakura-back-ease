@@ -18,7 +18,7 @@ const CTASection = () => {
             Ready to Find Your Next Job?
           </h2>
           <p className="text-muted-foreground mb-8">
-            Join 3.2 million job seekers who trust JobSphere to find their perfect career match.
+            Find your next opportunity across Africa, free and with no sign-up needed to browse.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-8">
             {benefits.map((b) => (

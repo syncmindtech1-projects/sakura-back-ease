@@ -45,8 +45,8 @@ const AdvertiseModal = ({ open, onClose, source = "popup", requireVideoUrl = fal
       await supabase.functions.invoke("submit-ad", { body: { ...form, source } });
       setSent(true);
       toast({ title: "Request sent", description: "Our team will reach out via email shortly." });
-    } catch (e: any) {
-      toast({ title: "Could not send", description: e?.message ?? "Try again", variant: "destructive" });
+    } catch (e) {
+      toast({ title: "Could not send", description: (e instanceof Error ? e.message : undefined) ?? "Try again", variant: "destructive" });
     } finally {
       setSending(false);
     }

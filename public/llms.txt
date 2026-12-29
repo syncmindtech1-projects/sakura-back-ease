@@ -9,8 +9,8 @@
 - [Post a job](https://www.jobsphere.net/post-job): Free employer job posting, reviewed before going live
 - [Career blog](https://www.jobsphere.net/blog): East African job-market and career guides
 - [Resume builder](https://www.jobsphere.net/resume-builder): Free CV builder
-- [Contact](https://www.jobsphere.net/contact): Kagoma, Kampala, Uganda · +256 757 330656
+- [Contact](https://www.jobsphere.net/contact): +256 757 330656
 
 ## Notes
-- Countries covered: 7 (Uganda, Kenya, Tanzania, Rwanda, South Sudan, Ethiopia, Ghana) plus remote.
+- Countries covered: 6+ (Uganda, Kenya, Tanzania, Rwanda, South Sudan, Ethiopia, Ghana) plus remote.
 - Listings expire and are removed when outdated.

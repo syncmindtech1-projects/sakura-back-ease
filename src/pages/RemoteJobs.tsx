@@ -60,10 +60,10 @@ const RemoteJobs = () => {
                     <CompanyLogo name={job.company} size="md" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>
+                        <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-primary text-highlight">Remote</span>
                         {job.featured && <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md gradient-primary text-primary-foreground">Featured</span>}
                       </div>
-                      <h2 className="text-base font-semibold text-foreground group-hover:text-accent transition-colors">{job.title}</h2>
+                      <h2 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{job.title}</h2>
                       <p className="text-sm text-muted-foreground">{job.company}</p>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{job.description}</p>
                       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mt-2">
@@ -74,7 +74,7 @@ const RemoteJobs = () => {
                     </div>
                     <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0" onClick={(e) => e.preventDefault()}>
                       <span className="text-sm font-bold text-foreground">{job.salary}</span>
-                      <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleSave(job.id); }} className={`p-2 rounded-lg transition-colors ${isSaved(job.id) ? 'bg-accent/10 text-accent' : 'hover:bg-secondary text-muted-foreground'}`}>
+                      <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleSave(job.id); }} className={`p-2 rounded-lg transition-colors ${isSaved(job.id) ? 'bg-primary text-highlight' : 'hover:bg-secondary text-muted-foreground'}`}>
                         <Bookmark size={16} className={isSaved(job.id) ? 'fill-accent' : ''} />
                       </button>
                       <Link to={`/jobs/${job.id}`} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-xs font-semibold border border-border px-3 py-2 rounded-lg hover:bg-secondary transition-colors">

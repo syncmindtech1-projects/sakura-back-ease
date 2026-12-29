@@ -1,3 +1,4 @@
+import tailwindcssAnimate from "tailwindcss-animate";
 import type { Config } from "tailwindcss";
 
 export default {
@@ -57,6 +58,8 @@ export default {
         },
         accent: {
           DEFAULT: "hsl(var(--accent))",
+          ink: "hsl(var(--accent-ink))",
+          strong: "hsl(var(--accent-strong))",
           foreground: "hsl(var(--accent-foreground))",
         },
         success: {
@@ -157,5 +160,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;

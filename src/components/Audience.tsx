@@ -29,7 +29,7 @@ const Audience = () => {
       <div className="container mx-auto px-4 md:px-8">
         <div className="text-center mb-12">
           <motion.span
-            className="text-sm font-semibold text-highlight uppercase tracking-wider"
+            className="inline-block rounded-full bg-primary px-4 py-1 text-sm font-semibold text-highlight uppercase tracking-wider"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

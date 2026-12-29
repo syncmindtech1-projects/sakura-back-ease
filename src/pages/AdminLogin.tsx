@@ -26,12 +26,12 @@ const AdminLogin = () => {
       const { data, error } = await supabase.functions.invoke("admin-ops", {
         body: { username, password, action: "list_ads" },
       });
-      if (error || (data as any)?.error) throw new Error((data as any)?.error || error?.message);
+      if (error || (data as { error?: string } | null)?.error) throw new Error((data as { error?: string } | null)?.error || error?.message);
       sessionStorage.setItem("jobsphere_admin", JSON.stringify({ username, password }));
       toast({ title: "Welcome back, admin" });
       navigate("/admin");
-    } catch (err: any) {
-      toast({ title: "Login failed", description: err.message || "Invalid credentials", variant: "destructive" });
+    } catch (err) {
+      toast({ title: "Login failed", description: (err instanceof Error ? err.message : "") || "Invalid credentials", variant: "destructive" });
     } finally {
       setBusy(false);
     }

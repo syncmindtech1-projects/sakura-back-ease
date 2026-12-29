@@ -61,7 +61,7 @@ const Reviews = () => {
                     </div>
                     <span className="text-sm font-bold text-foreground">{r.rating}</span>
                     {r.recommend && (
-                      <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Recommended</span>
+                      <span className="text-xs font-bold uppercase px-2 py-0.5 rounded-md bg-primary text-highlight">Recommended</span>
                     )}
                   </div>
                 </div>
@@ -69,7 +69,7 @@ const Reviews = () => {
                   <div className="flex gap-3 p-3 rounded-xl bg-accent/5">
                     <ThumbsUp size={16} className="text-accent shrink-0 mt-0.5" />
                     <div>
-                      <span className="text-xs font-semibold text-accent block mb-1">Pros</span>
+                      <span className="inline-block text-xs font-semibold text-highlight bg-primary rounded-md px-2 py-0.5 mb-1">Pros</span>
                       <p className="text-sm text-muted-foreground">{r.pros}</p>
                     </div>
                   </div>
