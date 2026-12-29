@@ -101,7 +101,7 @@ const Admin = () => {
           <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center font-bold">J</div>
           <div>
             <h1 className="text-lg font-bold font-display">JobSphere Admin</h1>
-            <p className="text-xs opacity-80">SyncMind Tech control panel</p>
+            <p className="text-xs opacity-80">JobSphere control panel</p>
           </div>
         </div>
         <button onClick={logout} className="flex items-center gap-2 text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg">
@@ -539,7 +539,7 @@ const Field = ({ label, ...p }: any) => (
 
 const JobEditor = ({ job, onClose, onSave }: any) => {
   const [f, setF] = useState({
-    id: job.id, title: job.title || "", company: job.company || "", contact_email: job.contact_email || "syncmindtech1@gmail.com",
+    id: job.id, title: job.title || "", company: job.company || "", contact_email: job.contact_email || "contact@jobsphere.net",
     location: job.location || "", salary: job.salary || "", apply_url: job.apply_url || "",
     job_type: job.job_type || "Full-time", category: job.category || "Technology", description: job.description || "",
   });

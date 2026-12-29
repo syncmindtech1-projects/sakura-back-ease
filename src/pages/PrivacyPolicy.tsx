@@ -76,7 +76,7 @@ const PrivacyPolicy = () => (
       <p>
         Depending on your location, you may have the right to access, correct, or delete your
         personal data. Contact us at{" "}
-        <a href="mailto:syncmindtech1@gmail.com">syncmindtech1@gmail.com</a> to exercise these
+        <a href="mailto:contact@jobsphere.net">contact@jobsphere.net</a> to exercise these
         rights.
       </p>
 
@@ -95,7 +95,7 @@ const PrivacyPolicy = () => (
       <h2>10. Contact Us</h2>
       <p>
         If you have questions about this Privacy Policy, contact us at{" "}
-        <a href="mailto:syncmindtech1@gmail.com">syncmindtech1@gmail.com</a>.
+        <a href="mailto:contact@jobsphere.net">contact@jobsphere.net</a>.
       </p>
     </LegalDoc>
   </PageLayout>

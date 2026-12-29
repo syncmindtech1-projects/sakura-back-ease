@@ -56,7 +56,7 @@ const PostJob = () => {
     }
     setSubmitting(true);
     try {
-      // Jobs are submitted for admin approval (SyncMind Tech team) before going live.
+      // Jobs are submitted for admin approval (JobSphere team) before going live.
       const { error } = await supabase.from("job_submissions").insert({
         title: formData.title,
         company: formData.company,
@@ -72,14 +72,14 @@ const PostJob = () => {
       });
       if (error) throw error;
 
-      // Notify the SyncMind Tech team by email
+      // Notify the JobSphere team by email
       supabase.functions.invoke("submit-job", {
         body: { ...formData, job_type: formData.type, plan: selectedPlan },
       }).catch(() => {});
 
       toast({
         title: "Submitted for review",
-        description: `"${formData.title}" has been sent to the SyncMind Tech team. It will go live once approved (usually within a few hours).`,
+        description: `"${formData.title}" has been sent to the JobSphere team. It will go live once approved (usually within a few hours).`,
       });
       setFormData(emptyForm);
       setSubmitted(false);
@@ -223,7 +223,7 @@ const PostJob = () => {
                 <textarea aria-label="Describe the role, responsibilities, requirements..." placeholder="Describe the role, responsibilities, requirements..." rows={6} aria-invalid={!!errors.description} value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-sm outline-none focus:border-primary resize-none transition-colors" />
                   {errors.description && <p role="alert" className="mt-1 text-xs text-destructive">{errors.description}</p>}
               </div>
-              <p className="text-xs text-muted-foreground">A copy of every posting is also delivered to our team at <strong>syncmindtech1@gmail.com</strong> for quality assurance.</p>
+              <p className="text-xs text-muted-foreground">Every posting is also reviewed by our team for quality assurance.</p>
               <button onClick={handlePost} disabled={submitting} className="gradient-primary text-primary-foreground font-semibold px-8 py-3.5 rounded-xl hover:opacity-90 transition-opacity w-full inline-flex items-center gap-2 justify-center active:scale-[0.97] disabled:opacity-60">
                 <Briefcase size={18} /> {submitting ? "Submitting…" : user ? "Submit for Review" : "Sign in to Submit"}
               </button>
