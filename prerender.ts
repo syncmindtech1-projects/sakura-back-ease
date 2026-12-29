@@ -8,7 +8,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export function renderRouteHtml(tpl: string, r: RouteSeoEntry, nav: string): string {
   const url = `${SITE_URL}${r.path === "/" ? "/" : r.path}`;
   const t = esc(r.title), d = esc(r.description);
-  let html = tpl
+  const html = tpl
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${d}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)

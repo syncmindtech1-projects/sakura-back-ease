@@ -3,14 +3,13 @@ import AdsBanner from "@/components/AdsBanner";
 import { motion } from "framer-motion";
 import { MapPin, Clock, Bookmark, Search, Briefcase, SlidersHorizontal, ExternalLink, SearchX, ArrowRight } from "lucide-react";
 import CompanyLogo from "@/components/CompanyLogo";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useSavedJobs } from "@/contexts/SavedJobsContext";
 import { useJobFeed, useJobCountries, PAGE_SIZE } from "@/hooks/useJobFeed";
 
 
 const jobTypes = ["All", "Full-time", "Part-time", "Contract", "Freelance", "Internship"];
-const sortOptions = ["Most Recent", "Salary: High to Low", "Salary: Low to High"];
 
 const Jobs = () => {
   const [searchParams] = useSearchParams();
@@ -19,7 +18,6 @@ const Jobs = () => {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [draftQuery, setDraftQuery] = useState(initialQuery);
   const [country, setCountry] = useState("Uganda");
-  const [sortBy, setSortBy] = useState("Most Recent");
   const [showFilters, setShowFilters] = useState(false);
   const [page, setPage] = useState(1);
   const countries = useJobCountries();
@@ -30,12 +28,7 @@ const Jobs = () => {
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [page]);
   const setVisible = (_: number) => setPage(1);
 
-  const filtered = useMemo(() => {
-    const num = (v: string) => parseInt(v.replace(/\D/g, "") || "0");
-    if (sortBy === "Salary: High to Low") return [...pageJobs].sort((a, b) => num(b.salary) - num(a.salary));
-    if (sortBy === "Salary: Low to High") return [...pageJobs].sort((a, b) => num(a.salary) - num(b.salary));
-    return pageJobs;
-  }, [pageJobs, sortBy]);
+  const filtered = pageJobs;
 
   return (
     <PageLayout>
@@ -108,12 +101,6 @@ const Jobs = () => {
                 <p className="text-sm text-muted-foreground">
                   {loading ? "Loading live jobs…" : (<><span className="font-semibold text-foreground">{total}</span> jobs in {country}</>)}
                 </p>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-muted-foreground hidden sm:inline">Sort by:</span>
-                  <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="text-sm bg-card border border-border rounded-lg px-3 py-1.5 text-foreground outline-none focus:border-primary">
-                    {sortOptions.map((s) => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
               </div>
 
               {loading && (
@@ -145,7 +132,7 @@ const Jobs = () => {
                         <CompanyLogo name={job.employer} size="md" />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
-                            {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-accent/10 text-accent">Remote</span>}
+                            {job.remote && <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-primary text-highlight">Remote</span>}
                                                       </div>
                           <h2 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">{job.title}</h2>
                           <p className="text-sm text-muted-foreground">{job.employer}</p>

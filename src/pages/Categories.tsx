@@ -118,9 +118,9 @@ const Categories = () => {
                     <span className="text-xs font-bold px-2 py-1 rounded-full bg-primary/10 text-primary">{cat.count.toLocaleString()} jobs</span>
                   </div>
                   <h2 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{cat.name}</h2>
-                  <p className="text-sm text-muted-foreground mt-1 flex-1">{(cat as any).description}</p>
+                  <p className="text-sm text-muted-foreground mt-1 flex-1">{cat.description}</p>
                   <div className="flex flex-wrap gap-1.5 mt-3">
-                    {((cat as any).roles || []).slice(0, 4).map((r: string) => (
+                    {(cat.roles || []).slice(0, 4).map((r: string) => (
                       <span key={r} className="text-xs px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground font-medium">{r}</span>
                     ))}
                   </div>

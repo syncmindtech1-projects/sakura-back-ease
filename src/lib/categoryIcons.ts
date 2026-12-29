@@ -13,6 +13,7 @@ import {
   Truck,
   Wrench,
   Factory,
+  FileText,
   type LucideIcon,
 } from "lucide-react";
 
@@ -29,6 +30,7 @@ export const categoryIcons: Record<string, LucideIcon> = {
   retail: ShoppingCart,
   engineering: Wrench,
   legal: Gavel,
+  tenders: FileText,
   general: Building2,
 };
 

@@ -10,8 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 const alertExamples = [
   { title: "React Developer", location: "Remote", frequency: "Daily" },
-  { title: "Electrician", location: "Houston, TX", frequency: "Weekly" },
-  { title: "Product Manager", location: "New York, NY", frequency: "Daily" },
+  { title: "Electrician", location: "Kampala, Uganda", frequency: "Weekly" },
+  { title: "Product Manager", location: "Nairobi, Kenya", frequency: "Daily" },
 ];
 
 const JobAlerts = () => {
@@ -39,8 +39,8 @@ const JobAlerts = () => {
       },
     });
     setSending(false);
-    if (error || (data as any)?.error) {
-      toast({ title: "Could not create alert", description: (data as any)?.error || error?.message, variant: "destructive" });
+    if (error || (data as { error?: string } | null)?.error) {
+      toast({ title: "Could not create alert", description: (data as { error?: string } | null)?.error || error?.message, variant: "destructive" });
       return;
     }
     toast({ title: "Alert created!", description: `We'll send ${frequency} job alerts to ${email}` });

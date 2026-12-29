@@ -19,8 +19,8 @@ const Newsletter = () => {
       body: { form_type: "newsletter", email, subject: "Newsletter subscription", message: "New newsletter subscriber from the homepage." },
     });
     setSending(false);
-    if (error || (data as any)?.error) {
-      toast({ title: "Could not subscribe", description: (data as any)?.error || error?.message, variant: "destructive" });
+    if (error || (data as { error?: string } | null)?.error) {
+      toast({ title: "Could not subscribe", description: (data as { error?: string } | null)?.error || error?.message, variant: "destructive" });
       return;
     }
     toast({ title: "You're subscribed", description: "Job matches are on the way." });

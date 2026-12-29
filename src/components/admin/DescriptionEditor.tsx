@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Bold, Heading1, Heading2, List, ListOrdered, CornerDownLeft, Pilcrow, Eye, Pencil } from "lucide-react";
+import { Bold, Heading1, Heading2, List, ListOrdered, CornerDownLeft, Pilcrow, Eye, Pencil, type LucideIcon } from "lucide-react";
 import RichJobDescription from "@/components/RichJobDescription";
 
 interface Props {
@@ -62,7 +62,7 @@ const DescriptionEditor = ({ value, onChange, rows = 12, label = "Description" }
       return { text, caret: before.length + snippet.length + sel.length };
     });
 
-  const Btn = ({ icon: Icon, title, onClick }: any) => (
+  const Btn = ({ icon: Icon, title, onClick }: { icon: LucideIcon; title: string; onClick: () => void }) => (
     <button
       type="button"
       title={title}

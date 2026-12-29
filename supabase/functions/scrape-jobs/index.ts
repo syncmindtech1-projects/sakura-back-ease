@@ -187,7 +187,7 @@ Deno.serve(async (req) => {
     }
 
     const sourcesToScrape = scrapeAll ? JOB_SOURCES : [JOB_SOURCES[sourceIndex] || JOB_SOURCES[0]];
-    const results: any[] = [];
+    const results: Record<string, unknown>[] = [];
     let totalInserted = 0;
 
     for (const source of sourcesToScrape) {

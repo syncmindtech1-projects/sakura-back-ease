@@ -84,8 +84,8 @@ const PostJob = () => {
       setFormData(emptyForm);
       setSubmitted(false);
       try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
-    } catch (e: any) {
-      toast({ title: "Submission failed", description: e?.message ?? "Please try again.", variant: "destructive" });
+    } catch (e) {
+      toast({ title: "Submission failed", description: (e instanceof Error ? e.message : undefined) ?? "Please try again.", variant: "destructive" });
     } finally {
       setSubmitting(false);
     }

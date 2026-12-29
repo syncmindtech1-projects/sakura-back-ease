@@ -61,6 +61,23 @@ export const timeAgo = (iso?: string | null, now = Date.now()) => {
 };
 
 /** The database stores "Not Specified" / "Not Disclosed" as defaults; treat them as empty. */
+/** Columns read from the public jobs table. */
+type JobRow = {
+  id: string;
+  title: string;
+  employer?: string | null;
+  location?: string | null;
+  country?: string | null;
+  industry_sector?: string | null;
+  type?: string | null;
+  amount?: string | null;
+  description?: string | null;
+  url_link?: string | null;
+  source?: string | null;
+  posted_at?: string | null;
+  first_seen_at?: string | null;
+};
+
 const clean = (v?: string | null) => {
   const s = (v ?? "").trim();
   return !s || /^not (specified|disclosed)$/i.test(s) ? "" : s;
@@ -96,8 +113,8 @@ export const useJobCountries = () => {
           .select("country")
           .eq("status", "active")
           .range(from, from + 999);
-        (data ?? []).forEach(
-          (r: any) =>
+        ((data ?? []) as JobRow[]).forEach(
+          (r) =>
             r.country && set.set(r.country, (set.get(r.country) ?? 0) + 1),
         );
         if (!data || data.length < 1000) break;
@@ -152,7 +169,7 @@ export const useJobFeed = (opts: {
         .range(from, from + PAGE_SIZE - 1);
       if (cancelled) return;
       setJobs(
-        (data ?? []).map((r: any) => ({
+        ((data ?? []) as unknown as JobRow[]).map((r) => ({
           id: r.id,
           title: decodeEntities(r.title),
           employer:

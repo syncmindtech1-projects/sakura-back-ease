@@ -112,7 +112,7 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
               letterSpacing: "-0.01em",
             }}
           >
-            Find real jobs. <span style={{ color: "#FF9500" }}>{newJobsCount} new today.</span>
+            Real jobs. <span style={{ color: "#FF9500" }}>Real futures.</span>
           </p>
         </div>
 
@@ -120,7 +120,7 @@ const PremiumBanner = ({ user, displayName, newJobsCount, onLogout }: PremiumBan
 
         {/* RIGHT features */}
         <div className="hidden xl:flex items-center" style={{ gap: 20 }}>
-          <Feature icon={<BadgeCheck size={15} />} heading="Verified Employers" subtitle="Trusted companies only" />
+          <Feature icon={<BadgeCheck size={15} />} heading="Click and Apply" subtitle="Straight to the employer" />
           <Feature icon={<Globe2 size={15} />} heading="Jobs Across Africa" subtitle="All roles. All levels." />
         </div>
 
