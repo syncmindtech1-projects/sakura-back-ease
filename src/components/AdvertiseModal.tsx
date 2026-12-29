@@ -74,7 +74,7 @@ const AdvertiseModal = ({ open, onClose, source = "popup", requireVideoUrl = fal
                 <CheckCircle2 className="mx-auto text-primary" size={48} />
                 <h3 className="text-xl font-bold text-foreground mt-4">You're all set</h3>
                 <p className="text-sm text-muted-foreground mt-2">
-                  Your advertising request has been sent to our team at <strong>syncmindtech1@gmail.com</strong>. We'll be in touch within 24 hours.
+                  Your advertising request has been sent to our team. We'll be in touch within 24 hours.
                 </p>
                 <button onClick={onClose} className="mt-6 px-6 py-2.5 rounded-xl gradient-primary text-primary-foreground font-semibold">Done</button>
               </div>
@@ -108,7 +108,7 @@ const AdvertiseModal = ({ open, onClose, source = "popup", requireVideoUrl = fal
                   <textarea aria-label="Tell us about your campaign" placeholder="Tell us about your campaign *" rows={3} value={form.message} onChange={(e) => set("message", e.target.value)} className="sm:col-span-2 px-3 py-2.5 rounded-lg bg-secondary border border-border text-sm outline-none focus:border-primary resize-none" />
                 </div>
 
-                <p className="text-xs text-muted-foreground mt-3">Your submission goes straight to <strong>syncmindtech1@gmail.com</strong>.</p>
+                <p className="text-xs text-muted-foreground mt-3">Your submission goes straight to our team.</p>
 
                 <button onClick={submit} disabled={sending} className="mt-4 w-full gradient-primary text-primary-foreground font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2 disabled:opacity-60">
                   {sending ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : "Send request"}

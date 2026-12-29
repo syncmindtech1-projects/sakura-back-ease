@@ -78,7 +78,7 @@ const TermsOfService = () => (
       <h2>12. Contact Us</h2>
       <p>
         Questions about these Terms can be sent to{" "}
-        <a href="mailto:syncmindtech1@gmail.com">syncmindtech1@gmail.com</a>.
+        <a href="mailto:contact@jobsphere.net">contact@jobsphere.net</a>.
       </p>
     </LegalDoc>
   </PageLayout>
